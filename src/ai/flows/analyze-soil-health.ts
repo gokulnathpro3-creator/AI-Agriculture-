@@ -62,7 +62,7 @@ const analyzeSoilHealthPrompt = ai.definePrompt({
   name: 'analyzeSoilHealthPrompt',
   input: {schema: AnalyzeSoilHealthInputSchema},
   output: {schema: AnalyzeSoilHealthOutputSchema},
-  prompt: `You are an expert soil health analyst. Based on the following data, provide a clear analysis of the overall soil health and recommendations for improvement. 
+  prompt: `You are an expert soil health analyst. The data provided is from in-ground sensors. Based on the following data, provide a clear analysis of the overall soil health and direct, actionable recommendations for improvement. Do not recommend performing a separate soil test.
 The output for recommendations must be in the specified language: {{{language}}}. If Tamil is requested, use Tamil script.
 
 Data:
