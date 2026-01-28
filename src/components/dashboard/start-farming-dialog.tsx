@@ -11,25 +11,30 @@ import { useAppContext } from '@/contexts/app-context';
 import { CROP_DATA } from '@/lib/constants';
 import { Farm } from '@/lib/types';
 import { useState, useEffect } from 'react';
+import { Popover, PopoverContent, PopoverTrigger } from '@/components/ui/popover';
+import { CalendarIcon } from 'lucide-react';
+import { Calendar } from '@/components/ui/calendar';
+import { format } from 'date-fns';
+import { cn } from '@/lib/utils';
 
-interface EditCropDialogProps {
+interface StartFarmingDialogProps {
   farm: Farm;
   open: boolean;
   onOpenChange: (open: boolean) => void;
 }
 
-export function EditCropDialog({ farm, open, onOpenChange }: EditCropDialogProps) {
+export function StartFarmingDialog({ farm, open, onOpenChange }: StartFarmingDialogProps) {
   const { updateFarm, t } = useAppContext();
-  const [selectedCropType, setSelectedCropType] = useState<string | null>(farm.crop.type);
+  const [selectedCropType, setSelectedCropType] = useState<string | null>(null);
 
-  const cropSchema = z.object({
+  const farmingSchema = z.object({
     cropType: z.string({ required_error: t('validation.farm.cropType.required') }),
     cropName: z.string({ required_error: t('validation.farm.cropName.required') }),
+    startDate: z.date({ required_error: t('validation.farm.startDate.required') as string }),
   });
 
-  const form = useForm<z.infer<typeof cropSchema>>({
-    resolver: zodResolver(cropSchema),
-    defaultValues: { cropType: farm.crop.type, cropName: farm.crop.name },
+  const form = useForm<z.infer<typeof farmingSchema>>({
+    resolver: zodResolver(farmingSchema),
   });
 
   const cropType = form.watch("cropType");
@@ -41,8 +46,7 @@ export function EditCropDialog({ farm, open, onOpenChange }: EditCropDialogProps
     }
   }, [cropType, selectedCropType, form]);
 
-
-  function onSubmit(values: z.infer<typeof cropSchema>) {
+  function onSubmit(values: z.infer<typeof farmingSchema>) {
     updateFarm({
       ...farm,
       crop: {
@@ -50,6 +54,7 @@ export function EditCropDialog({ farm, open, onOpenChange }: EditCropDialogProps
         name: values.cropName,
       },
       stage: 'Ploughing', // Start new cycle
+      startDate: values.startDate.toISOString(),
     });
     form.reset();
     onOpenChange(false);
@@ -59,8 +64,8 @@ export function EditCropDialog({ farm, open, onOpenChange }: EditCropDialogProps
     <Dialog open={open} onOpenChange={onOpenChange}>
       <DialogContent className="sm:max-w-[425px]">
         <DialogHeader>
-          <DialogTitle>{t('editCrop.title')}</DialogTitle>
-          <DialogDescription>{t('editCrop.description', { farmName: farm.name })}.</DialogDescription>
+          <DialogTitle>{t('startFarming.title')}</DialogTitle>
+          <DialogDescription>{t('startFarming.description', { farmName: farm.name })}</DialogDescription>
         </DialogHeader>
         <Form {...form}>
           <form onSubmit={form.handleSubmit(onSubmit)} className="space-y-4 py-4">
@@ -114,6 +119,47 @@ export function EditCropDialog({ farm, open, onOpenChange }: EditCropDialogProps
                 )}
               />
             )}
+             <FormField
+              control={form.control}
+              name="startDate"
+              render={({ field }) => (
+                <FormItem className="flex flex-col">
+                  <FormLabel>{t('farm.form.startDate')}</FormLabel>
+                  <Popover>
+                    <PopoverTrigger asChild>
+                      <FormControl>
+                        <Button
+                          variant={"outline"}
+                          className={cn(
+                            "w-full pl-3 text-left font-normal",
+                            !field.value && "text-muted-foreground"
+                          )}
+                        >
+                          {field.value ? (
+                            format(field.value, "dd/MM/yyyy")
+                          ) : (
+                            <span>{t('farm.form.startDate.placeholder')}</span>
+                          )}
+                          <CalendarIcon className="ml-auto h-4 w-4 opacity-50" />
+                        </Button>
+                      </FormControl>
+                    </PopoverTrigger>
+                    <PopoverContent className="w-auto p-0" align="start">
+                      <Calendar
+                        mode="single"
+                        selected={field.value}
+                        onSelect={field.onChange}
+                        disabled={(date) =>
+                          date > new Date() || date < new Date("1900-01-01")
+                        }
+                        initialFocus
+                      />
+                    </PopoverContent>
+                  </Popover>
+                  <FormMessage />
+                </FormItem>
+              )}
+            />
             <DialogFooter>
               <Button type="submit" disabled={form.formState.isSubmitting}>
                 {form.formState.isSubmitting ? t('farm.form.saving') : t('farm.form.save')}

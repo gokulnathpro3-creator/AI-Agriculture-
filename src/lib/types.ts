@@ -20,7 +20,8 @@ export type Farm = {
     name: string;
   };
   stage: FarmingStage;
-  harvestHistory: { crop: string; yield: string; date: string }[];
+  startDate?: string;
+  harvestHistory: { crop: string; yield: string; date: string; startDate?: string }[];
   fertilizerHistory: { fertilizer: string; date: string; suggestionId: string }[];
 };
 

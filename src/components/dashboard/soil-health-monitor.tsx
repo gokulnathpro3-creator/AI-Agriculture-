@@ -95,19 +95,37 @@ export function SoilHealthMonitor() {
 
         {analysis ? (
           <div className="space-y-4 pt-4 border-t">
-            <div>
-              <h4 className="font-semibold text-lg mb-2">{t('soil.overallHealth')}</h4>
-              <div className="flex items-center gap-4">
-                  <Progress value={analysis.overallHealth} className="h-3 flex-1" />
-                  <span className='font-bold text-xl'>{analysis.overallHealth}%</span>
-              </div>
+            <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
+                <div className="md:col-span-1 flex flex-col items-center justify-center space-y-2 p-4 rounded-lg bg-secondary/50">
+                     <h4 className="font-semibold text-lg text-center">{t('soil.overallHealth')}</h4>
+                     <div className="relative h-24 w-24">
+                        <svg className="w-full h-full" viewBox="0 0 36 36">
+                            <path
+                                d="M18 2.0845 a 15.9155 15.9155 0 0 1 0 31.831 a 15.9155 15.9155 0 0 1 0 -31.831"
+                                className="stroke-current text-gray-200 dark:text-gray-700"
+                                strokeWidth="3" fill="none"
+                            />
+                            <path
+                                d="M18 2.0845 a 15.9155 15.9155 0 0 1 0 31.831 a 15.9155 15.9155 0 0 1 0 -31.831"
+                                className="stroke-current text-primary"
+                                strokeWidth="3"
+                                fill="none"
+                                strokeDasharray={`${analysis.overallHealth}, 100`}
+                                strokeLinecap="round"
+                            />
+                        </svg>
+                        <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 text-2xl font-bold">
+                            {analysis.overallHealth}%
+                        </div>
+                    </div>
+                </div>
+                <div className="md:col-span-2 space-y-4 my-auto">
+                    <NutrientProgress name={t('soil.nitrogen')} value={analysis.nitrogen} icon={<Leaf className='text-green-500' />} color="bg-green-500" />
+                    <NutrientProgress name={t('soil.phosphorus')} value={analysis.phosphorus} icon={<Flame className='text-orange-500' />} color="bg-orange-500" />
+                    <NutrientProgress name={t('soil.potassium')} value={analysis.potassium} icon={<Nut className='text-yellow-600' />} color="bg-yellow-600" />
+                </div>
             </div>
-            <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
-              <NutrientProgress name={t('soil.nitrogen')} value={analysis.nitrogen} icon={<Leaf className='text-green-500' />} color="bg-green-500" />
-              <NutrientProgress name={t('soil.phosphorus')} value={analysis.phosphorus} icon={<Flame className='text-orange-500' />} color="bg-orange-500" />
-              <NutrientProgress name={t('soil.potassium')} value={analysis.potassium} icon={<Nut className='text-yellow-600' />} color="bg-yellow-600" />
-            </div>
-            <div>
+            <div className="pt-4">
               <h4 className="font-semibold">{t('soil.recommendations')}</h4>
               <p className="text-sm text-muted-foreground">{analysis.recommendations}</p>
             </div>

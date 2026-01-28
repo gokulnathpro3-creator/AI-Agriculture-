@@ -55,7 +55,7 @@ export const translations = {
     'farmCard.delete.confirm.description': 'This action cannot be undone. This will permanently delete your farm and all its data.',
     'farmCard.delete.confirm.cancel': 'Cancel',
     'farmCard.delete.confirm.delete': 'Delete',
-    'farmCard.editCrop': 'Edit Crop',
+    'farmCard.startFarming': 'Start Farming',
     
     // Add/Edit Farm Dialog
     'addFarm.title': 'Create a new farm',
@@ -74,14 +74,17 @@ export const translations = {
     'farm.form.creating': 'Creating...',
     'farm.form.save': 'Save Changes',
     'farm.form.saving': 'Saving...',
+    'farm.form.startDate': 'Start Date',
+    'farm.form.startDate.placeholder': 'Pick a date',
     'validation.farm.name.min': 'Farm name must be at least 3 characters.',
     'validation.farm.code.length': 'Farm code must be 13 digits.',
     'validation.farm.cropType.required': 'Please select a crop type.',
     'validation.farm.cropName.required': 'Please select a crop.',
+    'validation.farm.startDate.required': 'Please select a start date.',
 
-    // Edit Crop Dialog
-    'editCrop.title': 'Change Crop',
-    'editCrop.description': 'Select a new crop for the farm: {farmName}.',
+    // Start Farming Dialog
+    'startFarming.title': 'Start a New Farming Cycle',
+    'startFarming.description': 'Select a crop and start date for {farmName}.',
     
     // Widgets
     // Weather
@@ -211,7 +214,7 @@ export const translations = {
     'farmCard.delete.confirm.description': 'இந்தச் செயலைச் செயல்தவிர்க்க முடியாது. இது உங்கள் பண்ணையையும் அதன் எல்லாத் தரவையும் நிரந்தரமாக நீக்கும்.',
     'farmCard.delete.confirm.cancel': 'ரத்துசெய்',
     'farmCard.delete.confirm.delete': 'நீக்கு',
-    'farmCard.editCrop': 'பயிரைத் திருத்து',
+    'farmCard.startFarming': 'விவசாயத்தைத் தொடங்குங்கள்',
     
     // Add/Edit Farm Dialog
     'addFarm.title': 'புதிய பண்ணையை உருவாக்கு',
@@ -230,15 +233,18 @@ export const translations = {
     'farm.form.creating': 'உருவாக்குகிறது...',
     'farm.form.save': 'சேமி',
     'farm.form.saving': 'சேமிக்கிறது...',
+    'farm.form.startDate': 'தொடக்க தேதி',
+    'farm.form.startDate.placeholder': 'ஒரு தேதியைத் தேர்ந்தெடுக்கவும்',
     'validation.farm.name.min': 'பண்ணையின் பெயர் குறைந்தது 3 எழுத்தாவது இருக்க வேண்டும்.',
     'validation.farm.code.length': 'பண்ணை குறியீடு 13 இலக்க எண்ணாக இருக்க வேண்டும்.',
     'validation.farm.cropType.required': 'பயிர் வகையைத் தேர்ந்தெடுக்கவும்.',
     'validation.farm.cropName.required': 'பயிரைத் தேர்ந்தெடுக்கவும்.',
-    
-    // Edit Crop Dialog
-    'editCrop.title': 'பயிரை மாற்றவும்',
-    'editCrop.description': 'பண்ணைக்கான புதிய பயிரைத் தேர்ந்தெடுக்கவும்: {farmName}.',
+    'validation.farm.startDate.required': 'தொடக்கத் தேதியைத் தேர்ந்தெடுக்கவும்.',
 
+    // Start Farming Dialog
+    'startFarming.title': 'புதிய விவசாய சுழற்சியைத் தொடங்கு',
+    'startFarming.description': '{farmName}க்கு ஒரு பயிர் மற்றும் தொடக்க தேதியைத் தேர்ந்தெடுக்கவும்.',
+    
     // Widgets
     // Weather
     'weather.title': 'வானிலை கண்ணோட்டம்',
