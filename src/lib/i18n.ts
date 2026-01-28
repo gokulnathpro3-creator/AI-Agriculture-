@@ -82,10 +82,20 @@ export const translations = {
     'validation.farm.cropName.required': 'Please select a crop.',
     'validation.farm.startDate.required': 'Please select a start date.',
     'validation.farm.startDate.invalid_format': 'Please use DD/MM/YYYY format.',
+    'validation.yield.positive': 'Yield must be a positive number.',
 
     // Start Farming Dialog
     'startFarming.title': 'Start a New Farming Cycle',
     'startFarming.description': 'Select a crop and start date for {farmName}.',
+    
+    // Harvest Dialog
+    'harvest.title': 'Record Harvest',
+    'harvest.description': 'Enter the total yield for {farmName}.',
+    'harvest.yield.label': 'Yield',
+    'harvest.yield.placeholder': 'e.g., 500',
+    'harvest.yield.unit': 'kg',
+    'harvest.save': 'Save Harvest',
+    'harvest.saving': 'Saving...',
     
     // Widgets
     // Weather
@@ -127,6 +137,7 @@ export const translations = {
     'fertilizer.selectAndSuggest': 'Select a farm to get a suggestion.',
     'fertilizer.limitReached': 'A new suggestion will be available tomorrow.',
     'fertilizer.used': 'I used this',
+    'fertilizer.discard': 'Discard',
     'fertilizer.fail.title': 'AI Suggestion Failed',
     'fertilizer.fail.description': 'Could not get fertilizer suggestion. Please try again.',
     'fertilizer.success.title': 'Usage Logged',
@@ -253,10 +264,20 @@ export const translations = {
     'validation.farm.cropName.required': 'பயிரைத் தேர்ந்தெடுக்கவும்.',
     'validation.farm.startDate.required': 'தொடக்கத் தேதியைத் தேர்ந்தெடுக்கவும்.',
     'validation.farm.startDate.invalid_format': 'தயவுசெய்து DD/MM/YYYY வடிவமைப்பைப் பயன்படுத்தவும்.',
+    'validation.yield.positive': 'விளைச்சல் ஒரு நேர்மறை எண்ணாக இருக்க வேண்டும்.',
 
     // Start Farming Dialog
     'startFarming.title': 'புதிய விவசாய சுழற்சியைத் தொடங்கு',
     'startFarming.description': '{farmName}க்கு ஒரு பயிர் மற்றும் தொடக்க தேதியைத் தேர்ந்தெடுக்கவும்.',
+
+    // Harvest Dialog
+    'harvest.title': 'அறுவடையைப் பதிவு செய்',
+    'harvest.description': '{farmName}க்கான மொத்த விளைச்சலை உள்ளிடவும்.',
+    'harvest.yield.label': 'விளைச்சல்',
+    'harvest.yield.placeholder': 'எ.கா., 500',
+    'harvest.yield.unit': 'கிலோ',
+    'harvest.save': 'அறுவடையைச் சேமி',
+    'harvest.saving': 'சேமிக்கிறது...',
     
     // Widgets
     // Weather
@@ -298,6 +319,7 @@ export const translations = {
     'fertilizer.selectAndSuggest': 'பரிந்துரை பெற ஒரு பண்ணையைத் தேர்ந்தெடுக்கவும்.',
     'fertilizer.limitReached': 'புதிய பரிந்துரை நாளை கிடைக்கும்.',
     'fertilizer.used': 'இதை நான் பயன்படுத்தினேன்',
+    'fertilizer.discard': 'நிராகரி',
     'fertilizer.fail.title': 'AI பரிந்துரை தோல்வியடைந்தது',
     'fertilizer.fail.description': 'உரப் பரிந்துரையைப் பெற முடியவில்லை. மீண்டும் முயற்சிக்கவும்.',
     'fertilizer.success.title': 'பயன்பாடு பதிவு செய்யப்பட்டது',

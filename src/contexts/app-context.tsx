@@ -15,8 +15,6 @@ interface AppContextType {
   getFarmById: (id: string) => Farm | undefined;
   transactions: Transaction[];
   addTransaction: (transaction: Transaction) => void;
-  lastFertilizerTimestamp: Record<string, number>;
-  setLastFertilizerTimestamp: (farmId: string) => void;
   soilAnalyses: Record<string, SoilAnalysisResult>;
   setSoilAnalysis: (farmId: string, analysis: SoilAnalysisResult | null) => void;
   fertilizerSuggestions: Record<string, FertilizerSuggestionResult>;
@@ -33,7 +31,6 @@ export function AppProvider({ children }: { children: ReactNode }) {
   const [user, setUser] = useLocalStorage<UserProfile | null>('user-profile', null);
   const [farms, setFarms] = useLocalStorage<Farm[]>('farms', []);
   const [transactions, setTransactions] = useLocalStorage<Transaction[]>('transactions', []);
-  const [lastFertilizerTimestamp, _setLastFertilizerTimestamp] = useLocalStorage<Record<string, number>>('last-fertilizer-timestamp', {});
   const [soilAnalyses, setSoilAnalyses] = useLocalStorage<Record<string, SoilAnalysisResult>>('soil-analyses', {});
   const [fertilizerSuggestions, setFertilizerSuggestions] = useLocalStorage<Record<string, FertilizerSuggestionResult>>('fertilizer-suggestions', {});
   const [language, setLanguage] = useLocalStorage<Language>('language', 'ta');
@@ -84,16 +81,11 @@ export function AppProvider({ children }: { children: ReactNode }) {
   const addTransaction = (transaction: Transaction) => {
     setTransactions(prev => [transaction, ...prev]);
   };
-
-  const setLastFertilizerTimestamp = (farmId: string) => {
-    _setLastFertilizerTimestamp(prev => ({ ...prev, [farmId]: Date.now() }));
-  };
   
   const logout = () => {
     setUser(null);
     setFarms([]);
     setTransactions([]);
-    _setLastFertilizerTimestamp({});
     setSoilAnalyses({});
     setFertilizerSuggestions({});
   };
@@ -118,8 +110,6 @@ export function AppProvider({ children }: { children: ReactNode }) {
         getFarmById,
         transactions,
         addTransaction,
-        lastFertilizerTimestamp,
-        setLastFertilizerTimestamp,
         soilAnalyses,
         setSoilAnalysis,
         fertilizerSuggestions,

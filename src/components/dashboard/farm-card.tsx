@@ -15,6 +15,7 @@ import { DropdownMenu, DropdownMenuContent, DropdownMenuItem, DropdownMenuTrigge
 import { DeleteFarmDialog } from './delete-farm-dialog';
 import { EditFarmDialog } from './edit-farm-dialog';
 import { StartFarmingDialog } from './start-farming-dialog';
+import { HarvestDialog } from './harvest-dialog';
 
 const stageIcons: Record<FarmingStage, React.ReactNode> = {
     'Fallow': <Wind className="h-4 w-4 text-muted-foreground" />,
@@ -30,26 +31,32 @@ export function FarmCard({ farm }: { farm: Farm }) {
   const [isStartFarmingOpen, setIsStartFarmingOpen] = useState(false);
   const [isEditFarmOpen, setIsEditFarmOpen] = useState(false);
   const [isDeleteOpen, setIsDeleteOpen] = useState(false);
+  const [isHarvestDialogOpen, setIsHarvestDialogOpen] = useState(false);
 
   const currentStageInfo = FARMING_STAGES.find(s => s.name === farm.stage) || FARMING_STAGES[0];
   const currentStageName = t(`stage.${currentStageInfo.name}` as any);
 
   const handleStageChange = (newStage: FarmingStage) => {
     if (newStage === 'Harvesting') {
-        const updatedFarm = { ...farm };
-        updatedFarm.harvestHistory.push({
-            crop: `${farm.crop.type} - ${farm.crop.name}`,
-            yield: `${(farm.area * (Math.random() * 1.5 + 0.5)).toFixed(2)} டன்`,
-            date: new Date().toISOString(),
-            startDate: farm.startDate,
-        });
-        updatedFarm.stage = 'Fallow';
-        updatedFarm.crop = { type: '', name: '' };
-        delete updatedFarm.startDate;
-        updateFarm(updatedFarm);
+        setIsHarvestDialogOpen(true);
     } else {
         updateFarm({ ...farm, stage: newStage });
     }
+  };
+
+  const handleHarvest = (yieldAmount: number) => {
+    const updatedFarm = { ...farm };
+    updatedFarm.harvestHistory.push({
+        crop: `${farm.crop.type} - ${farm.crop.name}`,
+        yield: `${yieldAmount} ${t('harvest.yield.unit')}`,
+        date: new Date().toISOString(),
+        startDate: farm.startDate,
+    });
+    updatedFarm.stage = 'Fallow';
+    updatedFarm.crop = { type: '', name: '' };
+    delete updatedFarm.startDate;
+    updateFarm(updatedFarm);
+    setIsHarvestDialogOpen(false);
   };
 
   const handleDelete = () => {
@@ -139,6 +146,7 @@ export function FarmCard({ farm }: { farm: Farm }) {
       <EditFarmDialog farm={farm} open={isEditFarmOpen} onOpenChange={setIsEditFarmOpen} />
       <StartFarmingDialog open={isStartFarmingOpen} onOpenChange={setIsStartFarmingOpen} farm={farm} />
       <DeleteFarmDialog farm={farm} open={isDeleteOpen} onOpenChange={setIsDeleteOpen} onDelete={handleDelete} />
+      <HarvestDialog farm={farm} open={isHarvestDialogOpen} onOpenChange={setIsHarvestDialogOpen} onHarvest={handleHarvest} />
     </>
   );
 }

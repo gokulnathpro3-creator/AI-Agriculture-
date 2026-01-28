@@ -7,7 +7,7 @@ import { Button } from '@/components/ui/button';
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/components/ui/select';
 import { useToast } from '@/hooks/use-toast';
-import { Loader2, Lightbulb, CheckCircle } from 'lucide-react';
+import { Loader2, Lightbulb, CheckCircle, XCircle } from 'lucide-react';
 import { Badge } from '@/components/ui/badge';
 
 export function FertilizerSuggestor() {
@@ -15,8 +15,6 @@ export function FertilizerSuggestor() {
     farms, 
     addTransaction, 
     updateFarm, 
-    lastFertilizerTimestamp, 
-    setLastFertilizerTimestamp, 
     t,
     fertilizerSuggestions,
     setFertilizerSuggestion
@@ -27,16 +25,11 @@ export function FertilizerSuggestor() {
   
   const farm = farms.find(f => f.id === selectedFarmId);
   const suggestion = selectedFarmId ? fertilizerSuggestions[selectedFarmId] : null;
-  const canSuggest = farm && (!lastFertilizerTimestamp[farm.id] || (Date.now() - lastFertilizerTimestamp[farm.id]) > 24 * 60 * 60 * 1000);
-
+  
   const handleSuggestion = async () => {
     if (!farm) {
       toast({ title: t('toast.selectFarmFirst'), variant: 'destructive' });
       return;
-    }
-    if (!canSuggest) {
-        toast({ title: t('fertilizer.limitReached'), description: t('fertilizer.limitReached'), variant: 'default' });
-        return;
     }
 
     setIsLoading(true);
@@ -77,11 +70,15 @@ export function FertilizerSuggestor() {
         suggestionId: transactionId,
     });
     updateFarm(updatedFarm);
-
-    setLastFertilizerTimestamp(farm.id);
+    
     setFertilizerSuggestion(farm.id, null);
     toast({ title: t('fertilizer.success.title'), description: t('fertilizer.success.description', { fertilizer: suggestion.fertilizerSuggestion }) });
   };
+  
+  const handleDiscard = () => {
+    if (!selectedFarmId) return;
+    setFertilizerSuggestion(selectedFarmId, null);
+  }
 
   return (
     <Card className="shadow-lg h-full">
@@ -112,10 +109,16 @@ export function FertilizerSuggestor() {
                 </div>
               <p className="text-sm text-muted-foreground mt-2">{suggestion.reasoning}</p>
             </div>
-            <Button onClick={handleUsage} className="w-full">
-                <CheckCircle className="h-4 w-4 mr-2" />
-                {t('fertilizer.used')}
-            </Button>
+            <div className="flex gap-2">
+                <Button onClick={handleUsage} className="w-full">
+                    <CheckCircle className="h-4 w-4 mr-2" />
+                    {t('fertilizer.used')}
+                </Button>
+                <Button onClick={handleDiscard} className="w-full" variant="outline">
+                    <XCircle className="h-4 w-4 mr-2" />
+                    {t('fertilizer.discard')}
+                </Button>
+            </div>
           </div>
         ) : (
             <div className="text-center py-10 border-2 border-dashed rounded-lg flex flex-col items-center justify-center min-h-[150px]">
@@ -128,11 +131,10 @@ export function FertilizerSuggestor() {
                     <>
                       {farm ? (
                         <>
-                          <Button onClick={handleSuggestion} disabled={!canSuggest}>
+                          <Button onClick={handleSuggestion} disabled={isLoading}>
                             <Lightbulb className="mr-2 h-4 w-4" />
                             {t('fertilizer.getSuggestion')}
                           </Button>
-                          {!canSuggest && <p className="text-xs text-muted-foreground mt-2">{t('fertilizer.limitReached')}</p>}
                         </>
                       ) : (
                         <>
