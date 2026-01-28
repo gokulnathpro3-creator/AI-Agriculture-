@@ -1,1 +1,5 @@
-// Flows will be imported for their side effects in this file.
+import { config } from 'dotenv';
+config();
+
+import '@/ai/flows/analyze-soil-health.ts';
+import '@/ai/flows/ai-suggest-fertilizer.ts';

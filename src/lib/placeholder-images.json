@@ -1,3 +1,28 @@
 {
-  "placeholderImages": []
+  "placeholderImages": [
+    {
+      "id": "farm-hero",
+      "description": "A beautiful lush green farm landscape.",
+      "imageUrl": "https://images.unsplash.com/photo-1451440063999-77a8b2960d2b?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwzfHxmYXJtJTIwbGFuZHNjYXBlfGVufDB8fHx8MTc2OTYwOTA2M3ww&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "farm landscape"
+    },
+    {
+      "id": "wheat-field",
+      "description": "A golden wheat field under the sun.",
+      "imageUrl": "https://images.unsplash.com/photo-1595976281013-8024ecc02575?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw3fHx3aGVhdCUyMGZpZWxkfGVufDB8fHx8MTc2OTU3OTU1N3ww&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "wheat field"
+    },
+    {
+      "id": "paddy-field",
+      "description": "A vibrant green paddy field.",
+      "imageUrl": "https://images.unsplash.com/photo-1602989106211-81de671c23a9?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw1fHxwYWRkeSUyMGZpZWxkfGVufDB8fHx8MTc2OTYyMTAyM3ww&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "paddy field"
+    },
+    {
+      "id": "corn-field",
+      "description": "A tall corn field.",
+      "imageUrl": "https://images.unsplash.com/photo-1622840951255-d08db152f4ce?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwxMHx8Y29ybiUyMGZpZWxkfGVufDB8fHx8MTc2OTYyMTAyM3ww&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "corn field"
+    }
+  ]
 }
