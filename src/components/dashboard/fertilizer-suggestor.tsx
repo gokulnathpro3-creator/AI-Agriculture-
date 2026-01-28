@@ -90,24 +90,18 @@ export function FertilizerSuggestor() {
         <CardDescription>{t('fertilizer.description')}</CardDescription>
       </CardHeader>
       <CardContent className="space-y-4">
-        <div className="flex gap-2">
-          <Select onValueChange={setSelectedFarmId} disabled={isLoading}>
-            <SelectTrigger className="flex-1">
-              <SelectValue placeholder={t('soil.selectFarm')} />
-            </SelectTrigger>
-            <SelectContent>
-              {farms.map(f => (
-                <SelectItem key={f.id} value={f.id}>
-                  {f.name}
-                </SelectItem>
-              ))}
-            </SelectContent>
-          </Select>
-          <Button onClick={handleSuggestion} disabled={isLoading || !farm || !canSuggest}>
-            {isLoading ? <Loader2 className="h-4 w-4 animate-spin" /> : <Lightbulb className="h-4 w-4" />}
-             <span className="ml-2 hidden sm:inline">{t('fertilizer.getSuggestion')}</span>
-          </Button>
-        </div>
+        <Select onValueChange={setSelectedFarmId} disabled={isLoading}>
+          <SelectTrigger className="w-full">
+            <SelectValue placeholder={t('soil.selectFarm')} />
+          </SelectTrigger>
+          <SelectContent>
+            {farms.map(f => (
+              <SelectItem key={f.id} value={f.id}>
+                {f.name}
+              </SelectItem>
+            ))}
+          </SelectContent>
+        </Select>
 
         {suggestion ? (
           <div className="space-y-4 pt-4 border-t">
@@ -132,9 +126,20 @@ export function FertilizerSuggestor() {
                     </>
                 ) : (
                     <>
-                        <Lightbulb className="h-8 w-8 text-muted-foreground" />
-                        <p className="text-muted-foreground mt-2">{t('fertilizer.selectAndSuggest')}</p>
-                        {farm && !canSuggest && <p className="text-xs text-muted-foreground mt-1">{t('fertilizer.limitReached')}</p>}
+                      {farm ? (
+                        <>
+                          <Button onClick={handleSuggestion} disabled={!canSuggest}>
+                            <Lightbulb className="mr-2 h-4 w-4" />
+                            {t('fertilizer.getSuggestion')}
+                          </Button>
+                          {!canSuggest && <p className="text-xs text-muted-foreground mt-2">{t('fertilizer.limitReached')}</p>}
+                        </>
+                      ) : (
+                        <>
+                          <Lightbulb className="h-8 w-8 text-muted-foreground" />
+                          <p className="text-muted-foreground mt-2">{t('fertilizer.selectAndSuggest')}</p>
+                        </>
+                      )}
                     </>
                 )}
           </div>
