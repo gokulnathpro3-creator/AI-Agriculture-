@@ -18,7 +18,7 @@ type SuggestionResult = {
 };
 
 export function FertilizerSuggestor() {
-  const { farms, addTransaction, updateFarm, lastFertilizerTimestamp, setLastFertilizerTimestamp } = useAppContext();
+  const { farms, addTransaction, updateFarm, lastFertilizerTimestamp, setLastFertilizerTimestamp, t } = useAppContext();
   const { toast } = useToast();
   const [selectedFarmId, setSelectedFarmId] = useState<string | null>(null);
   const [isLoading, setIsLoading] = useState(false);
@@ -29,11 +29,11 @@ export function FertilizerSuggestor() {
 
   const handleSuggestion = async () => {
     if (!farm) {
-      toast({ title: 'முதலில் ஒரு பண்ணையைத் தேர்ந்தெடுக்கவும்.', variant: 'destructive' });
+      toast({ title: t('toast.selectFarmFirst'), variant: 'destructive' });
       return;
     }
     if (!canSuggest) {
-        toast({ title: 'பரிந்துரை வரம்பை அடைந்துவிட்டது', description: 'இந்தப் பண்ணைக்கு நாளை புதிய பரிந்துரையைப் பெறலாம்.', variant: 'default' });
+        toast({ title: t('fertilizer.limitReached'), description: t('fertilizer.limitReached'), variant: 'default' });
         return;
     }
 
@@ -41,7 +41,7 @@ export function FertilizerSuggestor() {
     setSuggestion(null);
 
     const input = {
-      soilHealthStatus: `ஒட்டுமொத்த ஆரோக்கியம் மிதமானது. நைட்ரஜன்: குறைவு, பாஸ்பரஸ்: உகந்தது. தற்போதைய பயிர்: ${farm.crop.name}.`,
+      soilHealthStatus: `Overall health is moderate. Nitrogen: Low, Phosphorus: Optimal. Current Crop: ${farm.crop.name}.`,
       cropType: farm.crop.name,
       fertilizersUsed: farm.fertilizerHistory.map(f => f.fertilizer).join(', ') || 'None',
     };
@@ -50,7 +50,7 @@ export function FertilizerSuggestor() {
       const result = await getFertilizerSuggestion(input);
       setSuggestion(result);
     } catch (error) {
-      toast({ title: 'AI பரிந்துரை தோல்வியடைந்தது', description: 'உரப் பரிந்துரையைப் பெற முடியவில்லை. மீண்டும் முயற்சிக்கவும்.', variant: 'destructive' });
+      toast({ title: t('fertilizer.fail.title'), description: t('fertilizer.fail.description'), variant: 'destructive' });
     } finally {
       setIsLoading(false);
     }
@@ -78,20 +78,20 @@ export function FertilizerSuggestor() {
 
     setLastFertilizerTimestamp(farm.id);
     setSuggestion(null);
-    toast({ title: 'பயன்பாடு பதிவு செய்யப்பட்டது', description: `${suggestion.fertilizerSuggestion} உங்கள் பண்ணையின் வரலாற்றில் சேர்க்கப்பட்டுள்ளது.` });
+    toast({ title: t('fertilizer.success.title'), description: t('fertilizer.success.description', { fertilizer: suggestion.fertilizerSuggestion }) });
   };
 
   return (
     <Card className="shadow-lg h-full">
       <CardHeader>
-        <CardTitle>AI உரப் பரிந்துரையாளர்</CardTitle>
-        <CardDescription>ஸ்மார்ட் உரப் பரிந்துரைகளைப் பெறுங்கள்.</CardDescription>
+        <CardTitle>{t('fertilizer.title')}</CardTitle>
+        <CardDescription>{t('fertilizer.description')}</CardDescription>
       </CardHeader>
       <CardContent className="space-y-4">
         <div className="flex gap-2">
           <Select onValueChange={setSelectedFarmId} disabled={isLoading}>
             <SelectTrigger className="flex-1">
-              <SelectValue placeholder="ஒரு பண்ணையைத் தேர்ந்தெடுக்கவும்..." />
+              <SelectValue placeholder={t('soil.selectFarm')} />
             </SelectTrigger>
             <SelectContent>
               {farms.map(f => (
@@ -103,7 +103,7 @@ export function FertilizerSuggestor() {
           </Select>
           <Button onClick={handleSuggestion} disabled={isLoading || !farm || !canSuggest}>
             {isLoading ? <Loader2 className="h-4 w-4 animate-spin" /> : <Lightbulb className="h-4 w-4" />}
-             <span className="ml-2 hidden sm:inline">பரிந்துரை</span>
+             <span className="ml-2 hidden sm:inline">{t('fertilizer.getSuggestion')}</span>
           </Button>
         </div>
 
@@ -118,7 +118,7 @@ export function FertilizerSuggestor() {
             </div>
             <Button onClick={handleUsage} className="w-full">
                 <CheckCircle className="h-4 w-4 mr-2" />
-                இதை நான் பயன்படுத்தினேன்
+                {t('fertilizer.used')}
             </Button>
           </div>
         ) : (
@@ -126,13 +126,13 @@ export function FertilizerSuggestor() {
                 {isLoading ? (
                      <>
                         <Loader2 className="h-8 w-8 animate-spin text-primary" />
-                        <p className="text-muted-foreground mt-2">AI சிந்தித்துக்கொண்டிருக்கிறது...</p>
+                        <p className="text-muted-foreground mt-2">{t('fertilizer.suggesting')}</p>
                     </>
                 ) : (
                     <>
                         <Lightbulb className="h-8 w-8 text-muted-foreground" />
-                        <p className="text-muted-foreground mt-2">பரிந்துரை பெற ஒரு பண்ணையைத் தேர்ந்தெடுக்கவும்.</p>
-                        {farm && !canSuggest && <p className="text-xs text-muted-foreground mt-1">புதிய பரிந்துரை நாளை கிடைக்கும்.</p>}
+                        <p className="text-muted-foreground mt-2">{t('fertilizer.selectAndSuggest')}</p>
+                        {farm && !canSuggest && <p className="text-xs text-muted-foreground mt-1">{t('fertilizer.limitReached')}</p>}
                     </>
                 )}
           </div>

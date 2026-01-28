@@ -5,13 +5,16 @@ import { Card, CardContent, CardHeader, CardTitle, CardDescription } from '@/com
 import { Badge } from '@/components/ui/badge';
 import { Label } from '@/components/ui/label';
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/components/ui/select';
-import { FARMING_STAGES, SOIL_TYPE_TRANSLATIONS } from '@/lib/constants';
+import { FARMING_STAGES } from '@/lib/constants';
 import { useAppContext } from '@/contexts/app-context';
-import { Tractor, Sprout, Droplets, Wheat, Wind, Pencil } from 'lucide-react';
+import { Tractor, Sprout, Droplets, Wheat, Wind, Pencil, MoreVertical, Trash2 } from 'lucide-react';
 import { Progress } from '../ui/progress';
 import { useState } from 'react';
 import { EditCropDialog } from './edit-crop-dialog';
 import { Button } from '../ui/button';
+import { DropdownMenu, DropdownMenuContent, DropdownMenuItem, DropdownMenuTrigger } from '@/components/ui/dropdown-menu';
+import { DeleteFarmDialog } from './delete-farm-dialog';
+import { EditFarmDialog } from './edit-farm-dialog';
 
 const stageIcons: Record<FarmingStage, React.ReactNode> = {
     'Fallow': <Wind className="h-4 w-4 text-muted-foreground" />,
@@ -23,9 +26,13 @@ const stageIcons: Record<FarmingStage, React.ReactNode> = {
 };
 
 export function FarmCard({ farm }: { farm: Farm }) {
-  const { updateFarm } = useAppContext();
+  const { updateFarm, deleteFarm, t } = useAppContext();
   const [isEditCropOpen, setIsEditCropOpen] = useState(false);
-  const currentStage = FARMING_STAGES.find(s => s.name === farm.stage) || FARMING_STAGES[0];
+  const [isEditFarmOpen, setIsEditFarmOpen] = useState(false);
+  const [isDeleteOpen, setIsDeleteOpen] = useState(false);
+
+  const currentStageInfo = FARMING_STAGES.find(s => s.name === farm.stage) || FARMING_STAGES[0];
+  const currentStageName = t(`stage.${currentStageInfo.name}` as any);
 
   const handleStageChange = (newStage: FarmingStage) => {
     const updatedFarm = { ...farm };
@@ -42,6 +49,11 @@ export function FarmCard({ farm }: { farm: Farm }) {
     }
   };
 
+  const handleDelete = () => {
+    deleteFarm(farm.id);
+    setIsDeleteOpen(false);
+  };
+
   return (
     <>
       <Card className="overflow-hidden transition-all hover:shadow-md">
@@ -49,46 +61,64 @@ export function FarmCard({ farm }: { farm: Farm }) {
           <div className="flex justify-between items-start">
               <div>
                   <CardTitle>{farm.name}</CardTitle>
-                  <CardDescription>குறியீடு: {farm.farmCode}</CardDescription>
+                  <CardDescription>{t('farmCard.code')}: {farm.farmCode}</CardDescription>
               </div>
               <div className="flex items-center gap-2">
                 <Badge variant="secondary">{farm.crop.type}: {farm.crop.name}</Badge>
-                {farm.stage === 'Fallow' && (
-                    <Button variant="ghost" size="icon" className="h-6 w-6" onClick={() => setIsEditCropOpen(true)}>
-                        <Pencil className="h-4 w-4" />
-                    </Button>
-                )}
+                 <DropdownMenu>
+                    <DropdownMenuTrigger asChild>
+                        <Button variant="ghost" size="icon" className="h-8 w-8">
+                            <MoreVertical className="h-4 w-4" />
+                        </Button>
+                    </DropdownMenuTrigger>
+                    <DropdownMenuContent align="end">
+                        <DropdownMenuItem onSelect={() => setIsEditFarmOpen(true)}>
+                            <Pencil className="mr-2 h-4 w-4" />
+                            <span>{t('farmCard.edit')}</span>
+                        </DropdownMenuItem>
+                        {farm.stage === 'Fallow' && (
+                            <DropdownMenuItem onSelect={() => setIsEditCropOpen(true)}>
+                                <Pencil className="mr-2 h-4 w-4" />
+                                <span>{t('farmCard.editCrop')}</span>
+                            </DropdownMenuItem>
+                        )}
+                        <DropdownMenuItem onSelect={() => setIsDeleteOpen(true)} className="text-destructive focus:bg-destructive/10 focus:text-destructive">
+                            <Trash2 className="mr-2 h-4 w-4" />
+                            <span>{t('farmCard.delete')}</span>
+                        </DropdownMenuItem>
+                    </DropdownMenuContent>
+                 </DropdownMenu>
               </div>
           </div>
         </CardHeader>
         <CardContent className="space-y-4">
           <div className="grid grid-cols-2 gap-4 text-sm">
             <div>
-              <p className="text-muted-foreground">மண் வகை</p>
-              <p className="font-medium">{SOIL_TYPE_TRANSLATIONS[farm.soilType]}</p>
+              <p className="text-muted-foreground">{t('farmCard.soilType')}</p>
+              <p className="font-medium">{t(`soil.${farm.soilType}` as any)}</p>
             </div>
             <div>
-              <p className="text-muted-foreground">பரப்பளவு</p>
-              <p className="font-medium">{farm.area} ஏக்கர்</p>
+              <p className="text-muted-foreground">{t('farmCard.area')}</p>
+              <p className="font-medium">{farm.area} {t('farmCard.acres')}</p>
             </div>
           </div>
           <div className="space-y-2">
               <div className="flex justify-between items-center">
-                  <Label htmlFor={`stage-select-${farm.id}`}>விவசாய நிலை</Label>
+                  <Label htmlFor={`stage-select-${farm.id}`}>{t('farmCard.stage')}</Label>
                   <div className='flex items-center gap-2'>
                       {stageIcons[farm.stage]}
-                      <span className="text-sm font-medium">{currentStage.tamil}</span>
+                      <span className="text-sm font-medium">{currentStageName}</span>
                   </div>
               </div>
-              <Progress value={currentStage.progress} className="w-full" />
+              <Progress value={currentStageInfo.progress} className="w-full h-2" />
               <Select onValueChange={(value) => handleStageChange(value as FarmingStage)} defaultValue={farm.stage}>
                   <SelectTrigger id={`stage-select-${farm.id}`} className="w-full mt-2">
-                      <SelectValue placeholder="நிலையை புதுப்பிக்கவும்..." />
+                      <SelectValue placeholder={t('farmCard.updateStage')} />
                   </SelectTrigger>
                   <SelectContent>
                       {FARMING_STAGES.map((stage) => (
                           <SelectItem key={stage.name} value={stage.name}>
-                              {stage.tamil}
+                              {t(`stage.${stage.name}` as any)}
                           </SelectItem>
                       ))}
                   </SelectContent>
@@ -96,7 +126,9 @@ export function FarmCard({ farm }: { farm: Farm }) {
           </div>
         </CardContent>
       </Card>
+      <EditFarmDialog farm={farm} open={isEditFarmOpen} onOpenChange={setIsEditFarmOpen} />
       <EditCropDialog open={isEditCropOpen} onOpenChange={setIsEditCropOpen} farm={farm} />
+      <DeleteFarmDialog farm={farm} open={isDeleteOpen} onOpenChange={setIsDeleteOpen} onDelete={handleDelete} />
     </>
   );
 }

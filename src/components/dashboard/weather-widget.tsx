@@ -1,11 +1,12 @@
 'use client';
 
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
-import { MOCK_WEATHER_DATA, WEATHER_CONDITION_TRANSLATIONS } from '@/lib/constants';
+import { MOCK_WEATHER_DATA } from '@/lib/constants';
 import { WeatherData } from '@/lib/types';
-import { Sun, Cloud, CloudRain, Zap, Thermometer, Droplets, Wind } from 'lucide-react';
+import { Sun, Cloud, CloudRain, Zap, Droplets, Wind } from 'lucide-react';
 import { Alert, AlertDescription, AlertTitle } from '@/components/ui/alert';
 import { AlertCircle } from 'lucide-react';
+import { useAppContext } from '@/contexts/app-context';
 
 const weatherIcons: Record<WeatherData['condition'], React.ReactNode> = {
   Sunny: <Sun className="h-6 w-6 text-yellow-500" />,
@@ -14,28 +15,38 @@ const weatherIcons: Record<WeatherData['condition'], React.ReactNode> = {
   Stormy: <Zap className="h-6 w-6 text-purple-500" />,
 };
 
-function getWeatherAlert(forecast: WeatherData[]): string {
+function getWeatherAlert(forecast: WeatherData[], t: Function): string {
     const rainyDays = forecast.slice(1, 4).filter(day => day.condition === 'Rainy' || day.condition === 'Stormy');
     if (rainyDays.length > 1) {
-        return `அடுத்த சில நாட்களில் கனமழை எதிர்பார்க்கப்படுகிறது. நீர்ப்பாசனத்தை நிறுத்தி, சாத்தியமான நீர் தேக்கத்திற்கு தயாராகுங்கள்.`;
+        return t('weather.alert.rain');
     }
     const hotDays = forecast.slice(1, 4).filter(day => day.temp > 28);
     if(hotDays.length > 1) {
-        return `அதிக வெப்பநிலை கணிக்கப்பட்டுள்ளது. வெப்ப அழுத்தத்தைத் தடுக்க பயிர்களுக்கு நன்கு நீர்ப்பாசனம் செய்வதை உறுதி செய்யவும்.`
+        return t('weather.alert.hot');
     }
-    return "வானிலை சீராக உள்ளது. உங்கள் திட்டமிடப்பட்ட நடவடிக்கைகளைத் தொடரவும்.";
+    return t('weather.alert.stable');
 }
 
 export function WeatherWidget() {
+  const { t } = useAppContext();
   const today = MOCK_WEATHER_DATA[0];
   const forecast = MOCK_WEATHER_DATA.slice(1);
-  const alertMessage = getWeatherAlert(MOCK_WEATHER_DATA);
+  const alertMessage = getWeatherAlert(MOCK_WEATHER_DATA, t);
+  const dayTranslations: Record<string, string> = {
+    'இன்று': t('weather.today'),
+    'நாளை': t('weather.tomorrow'),
+    'நாள் 3': t('weather.day3'),
+    'நாள் 4': t('weather.day4'),
+    'நாள் 5': t('weather.day5'),
+    'நாள் 6': t('weather.day6'),
+    'நாள் 7': t('weather.day7'),
+  }
 
   return (
     <Card className="shadow-lg">
       <CardHeader>
-        <CardTitle>வானிலை கண்ணோட்டம்</CardTitle>
-        <CardDescription>இன்றைய வானிலை மற்றும் 7 நாள் முன்னறிவிப்பு.</CardDescription>
+        <CardTitle>{t('weather.title')}</CardTitle>
+        <CardDescription>{t('weather.description')}</CardDescription>
       </CardHeader>
       <CardContent className="space-y-6">
         <div className="flex flex-col sm:flex-row justify-between items-start sm:items-center p-4 bg-secondary/50 rounded-lg">
@@ -43,7 +54,7 @@ export function WeatherWidget() {
                 {weatherIcons[today.condition]}
                 <div>
                     <p className="text-4xl font-bold">{today.temp}°C</p>
-                    <p className="text-muted-foreground">{WEATHER_CONDITION_TRANSLATIONS[today.condition]}</p>
+                    <p className="text-muted-foreground">{t(`condition.${today.condition}` as any)}</p>
                 </div>
             </div>
             <div className="flex gap-4 mt-4 sm:mt-0 text-sm">
@@ -59,11 +70,11 @@ export function WeatherWidget() {
         </div>
 
         <div className="space-y-2">
-            <h4 className="font-semibold">அடுத்த 7 நாட்கள்</h4>
-            <div className="grid grid-cols-3 md:grid-cols-6 gap-2 text-center">
+            <h4 className="font-semibold">{t('weather.next7days')}</h4>
+            <div className="grid grid-cols-3 md:grid-cols-4 lg:grid-cols-7 gap-2 text-center">
             {forecast.map(day => (
                 <div key={day.day} className="p-2 border rounded-lg flex flex-col items-center">
-                    <p className="text-xs font-medium">{day.day}</p>
+                    <p className="text-xs font-medium">{dayTranslations[day.day] || day.day}</p>
                     <div className="my-1">{weatherIcons[day.condition]}</div>
                     <p className="text-sm">{day.temp}°C</p>
                 </div>
@@ -73,7 +84,7 @@ export function WeatherWidget() {
 
         <Alert className="bg-primary/5 border-primary/20">
           <AlertCircle className="h-4 w-4 text-primary" />
-          <AlertTitle className="text-primary">வானிலை எச்சரிக்கை & பரிந்துரை</AlertTitle>
+          <AlertTitle className="text-primary">{t('weather.alert.title')}</AlertTitle>
           <AlertDescription>
             {alertMessage}
           </AlertDescription>

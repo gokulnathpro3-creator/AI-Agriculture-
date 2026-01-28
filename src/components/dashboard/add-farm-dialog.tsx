@@ -11,14 +11,7 @@ import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@
 import { useAppContext } from '@/contexts/app-context';
 import { CROP_DATA } from '@/lib/constants';
 import { generateRandomArea, generateRandomSoilType } from '@/lib/utils';
-import { useState } from 'react';
-
-const farmSchema = z.object({
-  name: z.string().min(3, 'பண்ணையின் பெயர் குறைந்தது 3 எழுத்தாவது இருக்க வேண்டும்.'),
-  farmCode: z.string().length(13, 'பண்ணை குறியீடு 13 இலக்க எண்ணாக இருக்க வேண்டும்.'),
-  cropType: z.string({ required_error: 'பயிர் வகையைத் தேர்ந்தெடுக்கவும்.' }),
-  cropName: z.string({ required_error: 'பயிரைத் தேர்ந்தெடுக்கவும்.' }),
-});
+import { useState, useEffect } from 'react';
 
 interface AddFarmDialogProps {
   open: boolean;
@@ -26,8 +19,15 @@ interface AddFarmDialogProps {
 }
 
 export function AddFarmDialog({ open, onOpenChange }: AddFarmDialogProps) {
-  const { addFarm } = useAppContext();
+  const { addFarm, t } = useAppContext();
   const [selectedCropType, setSelectedCropType] = useState<string | null>(null);
+
+  const farmSchema = z.object({
+    name: z.string().min(3, t('validation.farm.name.min')),
+    farmCode: z.string().length(13, t('validation.farm.code.length')),
+    cropType: z.string({ required_error: t('validation.farm.cropType.required') }),
+    cropName: z.string({ required_error: t('validation.farm.cropName.required') }),
+  });
 
   const form = useForm<z.infer<typeof farmSchema>>({
     resolver: zodResolver(farmSchema),
@@ -36,12 +36,12 @@ export function AddFarmDialog({ open, onOpenChange }: AddFarmDialogProps) {
 
   const cropType = form.watch("cropType");
   
-  useState(() => {
+  useEffect(() => {
     if (cropType !== selectedCropType) {
       setSelectedCropType(cropType);
       form.resetField("cropName");
     }
-  });
+  }, [cropType, selectedCropType, form]);
 
 
   function onSubmit(values: z.infer<typeof farmSchema>) {
@@ -68,8 +68,8 @@ export function AddFarmDialog({ open, onOpenChange }: AddFarmDialogProps) {
     <Dialog open={open} onOpenChange={onOpenChange}>
       <DialogContent className="sm:max-w-[425px]">
         <DialogHeader>
-          <DialogTitle>புதிய பண்ணையை உருவாக்கு</DialogTitle>
-          <DialogDescription>உங்கள் புதிய பண்ணைக்கான விவரங்களை உள்ளிடவும்.</DialogDescription>
+          <DialogTitle>{t('addFarm.title')}</DialogTitle>
+          <DialogDescription>{t('addFarm.description')}</DialogDescription>
         </DialogHeader>
         <Form {...form}>
           <form onSubmit={form.handleSubmit(onSubmit)} className="space-y-4 py-4">
@@ -78,9 +78,9 @@ export function AddFarmDialog({ open, onOpenChange }: AddFarmDialogProps) {
               name="name"
               render={({ field }) => (
                 <FormItem>
-                  <FormLabel>பண்ணையின் பெயர்</FormLabel>
+                  <FormLabel>{t('farm.form.name')}</FormLabel>
                   <FormControl>
-                    <Input placeholder="எ.கா., பசுமை பள்ளத்தாக்கு" {...field} />
+                    <Input placeholder={t('farm.form.name.placeholder')} {...field} />
                   </FormControl>
                   <FormMessage />
                 </FormItem>
@@ -91,9 +91,9 @@ export function AddFarmDialog({ open, onOpenChange }: AddFarmDialogProps) {
               name="farmCode"
               render={({ field }) => (
                 <FormItem>
-                  <FormLabel>பண்ணை குறியீடு (13 இலக்கங்கள்)</FormLabel>
+                  <FormLabel>{t('farm.form.code')}</FormLabel>
                   <FormControl>
-                    <Input placeholder="13 இலக்க குறியீட்டை உள்ளிடவும்" {...field} />
+                    <Input placeholder={t('farm.form.code.placeholder')} {...field} />
                   </FormControl>
                   <FormMessage />
                 </FormItem>
@@ -104,11 +104,11 @@ export function AddFarmDialog({ open, onOpenChange }: AddFarmDialogProps) {
               name="cropType"
               render={({ field }) => (
                 <FormItem>
-                  <FormLabel>பயிர் வகை</FormLabel>
+                  <FormLabel>{t('farm.form.cropType')}</FormLabel>
                   <Select onValueChange={field.onChange} defaultValue={field.value}>
                     <FormControl>
                       <SelectTrigger>
-                        <SelectValue placeholder="ஒரு பயிர் வகையைத் தேர்ந்தெடுக்கவும்" />
+                        <SelectValue placeholder={t('farm.form.cropType.placeholder')} />
                       </SelectTrigger>
                     </FormControl>
                     <SelectContent>
@@ -129,11 +129,11 @@ export function AddFarmDialog({ open, onOpenChange }: AddFarmDialogProps) {
                 name="cropName"
                 render={({ field }) => (
                   <FormItem>
-                    <FormLabel>பயிர்</FormLabel>
+                    <FormLabel>{t('farm.form.crop')}</FormLabel>
                     <Select onValueChange={field.onChange} defaultValue={field.value}>
                       <FormControl>
                         <SelectTrigger>
-                          <SelectValue placeholder="ஒரு பயிரைத் தேர்ந்தெடுக்கவும்" />
+                          <SelectValue placeholder={t('farm.form.crop.placeholder')} />
                         </SelectTrigger>
                       </FormControl>
                       <SelectContent>
@@ -151,7 +151,7 @@ export function AddFarmDialog({ open, onOpenChange }: AddFarmDialogProps) {
             )}
             <DialogFooter>
               <Button type="submit" disabled={form.formState.isSubmitting}>
-                {form.formState.isSubmitting ? 'உருவாக்குகிறது...' : 'பண்ணையை உருவாக்கு'}
+                {form.formState.isSubmitting ? t('farm.form.creating') : t('farm.form.create')}
               </Button>
             </DialogFooter>
           </form>

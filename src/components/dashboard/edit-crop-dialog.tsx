@@ -12,11 +12,6 @@ import { CROP_DATA } from '@/lib/constants';
 import { Farm } from '@/lib/types';
 import { useState, useEffect } from 'react';
 
-const cropSchema = z.object({
-  cropType: z.string({ required_error: 'பயிர் வகையைத் தேர்ந்தெடுக்கவும்.' }),
-  cropName: z.string({ required_error: 'பயிரைத் தேர்ந்தெடுக்கவும்.' }),
-});
-
 interface EditCropDialogProps {
   farm: Farm;
   open: boolean;
@@ -24,8 +19,13 @@ interface EditCropDialogProps {
 }
 
 export function EditCropDialog({ farm, open, onOpenChange }: EditCropDialogProps) {
-  const { updateFarm } = useAppContext();
+  const { updateFarm, t } = useAppContext();
   const [selectedCropType, setSelectedCropType] = useState<string | null>(farm.crop.type);
+
+  const cropSchema = z.object({
+    cropType: z.string({ required_error: t('validation.farm.cropType.required') }),
+    cropName: z.string({ required_error: t('validation.farm.cropName.required') }),
+  });
 
   const form = useForm<z.infer<typeof cropSchema>>({
     resolver: zodResolver(cropSchema),
@@ -59,8 +59,8 @@ export function EditCropDialog({ farm, open, onOpenChange }: EditCropDialogProps
     <Dialog open={open} onOpenChange={onOpenChange}>
       <DialogContent className="sm:max-w-[425px]">
         <DialogHeader>
-          <DialogTitle>பயிரை மாற்றவும்</DialogTitle>
-          <DialogDescription>பண்ணைக்கான புதிய பயிரைத் தேர்ந்தெடுக்கவும்: {farm.name}.</DialogDescription>
+          <DialogTitle>{t('editCrop.title')}</DialogTitle>
+          <DialogDescription>{t('editCrop.description', { farmName: farm.name })}.</DialogDescription>
         </DialogHeader>
         <Form {...form}>
           <form onSubmit={form.handleSubmit(onSubmit)} className="space-y-4 py-4">
@@ -69,11 +69,11 @@ export function EditCropDialog({ farm, open, onOpenChange }: EditCropDialogProps
               name="cropType"
               render={({ field }) => (
                 <FormItem>
-                  <FormLabel>பயிர் வகை</FormLabel>
+                  <FormLabel>{t('farm.form.cropType')}</FormLabel>
                   <Select onValueChange={field.onChange} defaultValue={field.value}>
                     <FormControl>
                       <SelectTrigger>
-                        <SelectValue placeholder="பயிர் வகையைத் தேர்ந்தெடுக்கவும்" />
+                        <SelectValue placeholder={t('farm.form.cropType.placeholder')} />
                       </SelectTrigger>
                     </FormControl>
                     <SelectContent>
@@ -94,11 +94,11 @@ export function EditCropDialog({ farm, open, onOpenChange }: EditCropDialogProps
                 name="cropName"
                 render={({ field }) => (
                   <FormItem>
-                    <FormLabel>பயிர்</FormLabel>
+                    <FormLabel>{t('farm.form.crop')}</FormLabel>
                     <Select onValueChange={field.onChange} defaultValue={field.value}>
                       <FormControl>
                         <SelectTrigger>
-                          <SelectValue placeholder="பயிரைத் தேர்ந்தெடுக்கவும்" />
+                          <SelectValue placeholder={t('farm.form.crop.placeholder')} />
                         </SelectTrigger>
                       </FormControl>
                       <SelectContent>
@@ -116,7 +116,7 @@ export function EditCropDialog({ farm, open, onOpenChange }: EditCropDialogProps
             )}
             <DialogFooter>
               <Button type="submit" disabled={form.formState.isSubmitting}>
-                {form.formState.isSubmitting ? 'சேமிக்கிறது...' : 'சேமி'}
+                {form.formState.isSubmitting ? t('farm.form.saving') : t('farm.form.save')}
               </Button>
             </DialogFooter>
           </form>

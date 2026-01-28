@@ -2,6 +2,7 @@ import type { Metadata } from 'next';
 import './globals.css';
 import { Toaster } from '@/components/ui/toaster';
 import { AppProvider } from '@/contexts/app-context';
+import { ClientLayout } from './client-layout';
 
 export const metadata: Metadata = {
   title: 'நவீன விவசாயி: அக்ரிவிஷன்',
@@ -25,7 +26,9 @@ export default function RootLayout({
       </head>
       <body className="font-body antialiased">
         <AppProvider>
-          {children}
+          <ClientLayout>
+            {children}
+          </ClientLayout>
           <Toaster />
         </AppProvider>
       </body>

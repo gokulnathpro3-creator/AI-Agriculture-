@@ -10,16 +10,14 @@ export const FARMING_STAGES: { name: FarmingStage, progress: number, tamil: stri
 ];
 
 export const CROP_DATA = {
-    "நெல்": ["வெள்ளை பொன்னி", "ADT-36", "ADT-43", "ADT-45", "CO-43", "CO-50", "BPT-5204"],
-    "சிறுதானியங்கள்": ["கம்பு", "கேழ்வரகு", "தினை", "வரகு", "சாமை"],
-    "பயறு வகைகள்": ["உளுந்து", "பச்சை பயறு", "துவரை"],
-    "எண்ணெய் வித்துக்கள்": ["நிலக்கடலை", "எள்", "சூரியகாந்தி", "ஆமணக்கு"],
-    "கரும்பு": ["COC-671", "COC-85061", "CO-86032", "CO-94012"],
-    "பருத்தி": ["MCU-5", "MCU-7", "சுரபி", "LRA-5166"],
-    "வாழை": ["பூவன்", "ரஸ்தாளி", "ரொபஸ்டா", "G-9"],
-    "மா": ["அல்போன்சா", "நீலம்", "பங்கனப்பள்ளி"],
-    "தென்னை": ["கிழக்கு கடற்கரை நெட்டை", "சௌகாத் ஆரஞ்சு குட்டை × நெட்டை"],
-    "காய்கறிகள்": ["கத்தரிக்காய்", "தக்காளி", "வெண்டை"],
+    "Rice": ["White Ponni", "ADT-36", "ADT-43", "ADT-45", "CO-43", "CO-50", "BPT-5204 (Samba Masuri)"],
+    "Millets": ["Pearl Millet: CO-7, CO-8", "Finger Millet: CO-13, CO-14, GPU-28", "Foxtail Millet: CO-5, CO-6", "Kodo Millet", "Little Millet"],
+    "Pulses": ["Black Gram: CO-5, ADT-3", "Green Gram: CO-6, VBN-2", "Red Gram: CO-5, VBN-1"],
+    "Oilseeds": ["Groundnut: TMV-7, CO-2, VRI-2", "Sesame: TMV-3, TMV-4", "Sunflower: CO-4, CO-5", "Castor: CO-1, CO-2"],
+    "Sugarcane": ["COC-671", "COC-85061", "CO-86032", "CO-94012"],
+    "Cotton": ["MCU-5", "MCU-7", "Surabhi", "LRA-5166"],
+    "Horticulture": ["Banana: Poovan, Rasthali, Robusta, G-9", "Mango: Alphonso, Neelum, Banganapalli", "Coconut: East Coast Tall, Chowghat Orange Dwarf × Tall"],
+    "Vegetables": ["Brinjal (CO-2)", "Tomato (PKM-1)", "Bhendi (CO-2)"],
 };
 
 export const MOCK_WEATHER_DATA: WeatherData[] = [

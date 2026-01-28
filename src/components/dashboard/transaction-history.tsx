@@ -8,13 +8,13 @@ import { History } from 'lucide-react';
 import { Badge } from '../ui/badge';
 
 export function TransactionHistory() {
-  const { transactions } = useAppContext();
+  const { transactions, t } = useAppContext();
 
   return (
     <Card className="shadow-lg">
       <CardHeader>
-        <CardTitle>உர வரலாறு</CardTitle>
-        <CardDescription>நீங்கள் பயன்படுத்திய அனைத்து உரங்களின் பதிவு.</CardDescription>
+        <CardTitle>{t('history.title')}</CardTitle>
+        <CardDescription>{t('history.description')}</CardDescription>
       </CardHeader>
       <CardContent>
         {transactions.length > 0 ? (
@@ -22,9 +22,9 @@ export function TransactionHistory() {
             <Table>
               <TableHeader>
                 <TableRow>
-                  <TableHead>பண்ணையின் பெயர்</TableHead>
-                  <TableHead>உரம்</TableHead>
-                  <TableHead className="text-right">பயன்படுத்தப்பட்ட தேதி</TableHead>
+                  <TableHead>{t('history.farmName')}</TableHead>
+                  <TableHead>{t('history.fertilizer')}</TableHead>
+                  <TableHead className="text-right">{t('history.date')}</TableHead>
                 </TableRow>
               </TableHeader>
               <TableBody>
@@ -45,8 +45,8 @@ export function TransactionHistory() {
         ) : (
           <div className="text-center py-10 border-2 border-dashed rounded-lg flex flex-col items-center justify-center">
             <History className="h-8 w-8 text-muted-foreground" />
-            <p className="text-muted-foreground mt-2">இன்னும் பரிவர்த்தனைகள் எதுவும் பதிவு செய்யப்படவில்லை.</p>
-            <p className="text-xs text-muted-foreground">உங்கள் உர பயன்பாட்டு வரலாறு இங்கே தோன்றும்.</p>
+            <p className="text-muted-foreground mt-2">{t('history.noTransactions')}</p>
+            <p className="text-xs text-muted-foreground">{t('history.subtext')}</p>
           </div>
         )}
       </CardContent>

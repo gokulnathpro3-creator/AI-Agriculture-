@@ -7,7 +7,7 @@ import { MainDashboard } from '@/components/dashboard/main-dashboard';
 import { Loader2 } from 'lucide-react';
 
 export function DashboardClient() {
-  const { user } = useAppContext();
+  const { user, t } = useAppContext();
   const [isClient, setIsClient] = useState(false);
 
   useEffect(() => {
@@ -18,7 +18,7 @@ export function DashboardClient() {
     return (
       <div className="flex h-screen w-full items-center justify-center">
         <Loader2 className="h-8 w-8 animate-spin text-primary" />
-        <p className="ml-2">Loading AgriVision...</p>
+        <p className="ml-2">{t('loading')}</p>
       </div>
     );
   }

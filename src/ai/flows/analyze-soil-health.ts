@@ -34,22 +34,23 @@ const AnalyzeSoilHealthInputSchema = z.object({
   landAge: z
     .number()
     .describe('The age of the land in years. If unknown, estimate a random number between 1 and 100.'),
+  language: z.string().describe('The language for the output (e.g., "en" or "ta").'),
 });
 
 export type AnalyzeSoilHealthInput = z.infer<typeof AnalyzeSoilHealthInputSchema>;
 
 const AnalyzeSoilHealthOutputSchema = z.object({
-  overallHealth: z
-    .string()
-    .describe(
-      'A summary of the overall soil health, including key components and their status (e.g., "Overall Soil Health: Moderate. Nitrogen: Low, Phosphorus: Optimal, Potassium: High").'
-    ),
+  overallHealth: z.number().describe('Overall soil health percentage from 0 to 100.'),
+  nitrogen: z.number().describe('Nitrogen level percentage from 0 to 100.'),
+  phosphorus: z.number().describe('Phosphorus level percentage from 0 to 100.'),
+  potassium: z.number().describe('Potassium level percentage from 0 to 100.'),
   recommendations: z
     .string()
     .describe(
-      'Recommendations for improving soil health based on the analysis (e.g., "Increase nitrogen fertilization, reduce potassium fertilization").'
+      'Actionable recommendations for improving soil health based on the analysis. The recommendations should be in the requested language.'
     ),
 });
+
 
 export type AnalyzeSoilHealthOutput = z.infer<typeof AnalyzeSoilHealthOutputSchema>;
 
@@ -61,17 +62,20 @@ const analyzeSoilHealthPrompt = ai.definePrompt({
   name: 'analyzeSoilHealthPrompt',
   input: {schema: AnalyzeSoilHealthInputSchema},
   output: {schema: AnalyzeSoilHealthOutputSchema},
-  prompt: `You are an expert soil health analyst. Based on the following data, provide a clear analysis of the overall soil health and recommendations for improvement. ALL YOUR OUTPUT MUST BE IN TAMIL.
+  prompt: `You are an expert soil health analyst. Based on the following data, provide a clear analysis of the overall soil health and recommendations for improvement. 
+The output for recommendations must be in the specified language: {{{language}}}. If Tamil is requested, use Tamil script.
 
-Harvest History: {{{harvestHistory}}}
-Current Crop: {{{currentCrop}}}
-Weather Conditions: {{{weatherConditions}}}
-Fertilizer Usage: {{{fertilizerUsage}}}
-Land Age: {{{landAge}}} years
+Data:
+- Harvest History: {{{harvestHistory}}}
+- Current Crop: {{{currentCrop}}}
+- Weather Conditions: {{{weatherConditions}}}
+- Fertilizer Usage: {{{fertilizerUsage}}}
+- Land Age: {{{landAge}}} years
 
-Analyze the data and provide the overall soil health status, including key components (Nitrogen, Phosphorus, Potassium, pH, etc.) and their status (Low, Optimal, High).  Then, provide actionable recommendations for improving soil health.
-
-The response MUST BE IN TAMIL.`,
+Your task is to:
+1.  Calculate the percentage for overall soil health, Nitrogen (N), Phosphorus (P), and Potassium (K). These should be numbers between 0 and 100. A healthy soil will have high percentages.
+2.  Provide actionable recommendations for improving soil health in the requested language ({{{language}}}).
+`,
 });
 
 const analyzeSoilHealthFlow = ai.defineFlow(

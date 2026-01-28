@@ -16,7 +16,7 @@ export function generateRandomArea(): number {
 
 export function getGreeting(): string {
   const hour = new Date().getHours();
-  if (hour < 12) return "காலை வணக்கம்";
-  if (hour < 18) return "மதிய வணக்கம்";
-  return "மாலை வணக்கம்";
+  if (hour < 12) return "greeting.morning";
+  if (hour < 18) return "greeting.afternoon";
+  return "greeting.evening";
 }

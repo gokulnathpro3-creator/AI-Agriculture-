@@ -1,8 +1,9 @@
 'use client';
 
-import { createContext, useContext, ReactNode, useState } from 'react';
+import { createContext, useContext, ReactNode } from 'react';
 import type { UserProfile, Farm, Transaction } from '@/lib/types';
 import { useLocalStorage } from '@/hooks/use-local-storage';
+import { translations, Language } from '@/lib/i18n';
 
 interface AppContextType {
   user: UserProfile | null;
@@ -10,11 +11,15 @@ interface AppContextType {
   farms: Farm[];
   addFarm: (farm: Farm) => void;
   updateFarm: (updatedFarm: Farm) => void;
+  deleteFarm: (farmId: string) => void;
   getFarmById: (id: string) => Farm | undefined;
   transactions: Transaction[];
   addTransaction: (transaction: Transaction) => void;
   lastFertilizerTimestamp: Record<string, number>;
   setLastFertilizerTimestamp: (farmId: string) => void;
+  language: Language;
+  setLanguage: (language: Language) => void;
+  t: (key: keyof (typeof translations)['en'], replacements?: Record<string, string | number>) => string;
 }
 
 const AppContext = createContext<AppContextType | null>(null);
@@ -24,13 +29,19 @@ export function AppProvider({ children }: { children: ReactNode }) {
   const [farms, setFarms] = useLocalStorage<Farm[]>('farms', []);
   const [transactions, setTransactions] = useLocalStorage<Transaction[]>('transactions', []);
   const [lastFertilizerTimestamp, _setLastFertilizerTimestamp] = useLocalStorage<Record<string, number>>('last-fertilizer-timestamp', {});
+  const [language, setLanguage] = useLocalStorage<Language>('language', 'ta');
 
   const addFarm = (farm: Farm) => {
-    setFarms([...farms, farm]);
+    setFarms(prev => [...prev, farm]);
   };
 
   const updateFarm = (updatedFarm: Farm) => {
     setFarms(farms.map(farm => (farm.id === updatedFarm.id ? updatedFarm : farm)));
+  };
+
+  const deleteFarm = (farmId: string) => {
+    setFarms(farms.filter(farm => farm.id !== farmId));
+    setTransactions(transactions.filter(tx => tx.farmId !== farmId));
   };
 
   const getFarmById = (id: string) => {
@@ -45,6 +56,14 @@ export function AppProvider({ children }: { children: ReactNode }) {
     _setLastFertilizerTimestamp(prev => ({ ...prev, [farmId]: Date.now() }));
   };
 
+  const t = (key: keyof (typeof translations)['en'], replacements: Record<string, string | number> = {}) => {
+    let translation = translations[language][key] || translations['en'][key] || key;
+    Object.keys(replacements).forEach(rKey => {
+        translation = translation.replace(`{${rKey}}`, String(replacements[rKey]));
+    });
+    return translation;
+  };
+
   return (
     <AppContext.Provider
       value={{
@@ -53,11 +72,15 @@ export function AppProvider({ children }: { children: ReactNode }) {
         farms,
         addFarm,
         updateFarm,
+        deleteFarm,
         getFarmById,
         transactions,
         addTransaction,
         lastFertilizerTimestamp,
-        setLastFertilizerTimestamp
+        setLastFertilizerTimestamp,
+        language,
+        setLanguage,
+        t,
       }}
     >
       {children}
