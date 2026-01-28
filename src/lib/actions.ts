@@ -2,13 +2,14 @@
 
 import { analyzeSoilHealth, AnalyzeSoilHealthInput, AnalyzeSoilHealthOutput } from '@/ai/flows/analyze-soil-health';
 import { suggestFertilizer, SuggestFertilizerInput, SuggestFertilizerOutput } from '@/ai/flows/ai-suggest-fertilizer';
+import { generateFallbackFertilizerSuggestion, generateFallbackSoilAnalysis } from './fallback-generators';
 
 export async function getSoilHealthAnalysis(input: AnalyzeSoilHealthInput): Promise<AnalyzeSoilHealthOutput> {
   try {
     return await analyzeSoilHealth(input);
   } catch (error) {
-    console.error("Error in getSoilHealthAnalysis:", error);
-    throw new Error("Failed to get soil health analysis from AI.");
+    console.error("AI service for soil health analysis failed. Using fallback.", error);
+    return generateFallbackSoilAnalysis(input);
   }
 }
 
@@ -16,7 +17,7 @@ export async function getFertilizerSuggestion(input: SuggestFertilizerInput): Pr
   try {
     return await suggestFertilizer(input);
   } catch (error) {
-    console.error("Error in getFertilizerSuggestion:", error);
-    throw new Error("Failed to get fertilizer suggestion from AI.");
+    console.error("AI service for fertilizer suggestion failed. Using fallback.", error);
+    return generateFallbackFertilizerSuggestion(input);
   }
 }
