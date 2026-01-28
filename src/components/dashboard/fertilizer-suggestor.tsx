@@ -9,22 +9,24 @@ import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@
 import { useToast } from '@/hooks/use-toast';
 import { Loader2, Lightbulb, CheckCircle } from 'lucide-react';
 import { Badge } from '@/components/ui/badge';
-import { MOCK_WEATHER_DATA } from '@/lib/constants';
-
-type SuggestionResult = {
-  fertilizerSuggestion: string;
-  urgency: string;
-  reasoning: string;
-};
 
 export function FertilizerSuggestor() {
-  const { farms, addTransaction, updateFarm, lastFertilizerTimestamp, setLastFertilizerTimestamp, t } = useAppContext();
+  const { 
+    farms, 
+    addTransaction, 
+    updateFarm, 
+    lastFertilizerTimestamp, 
+    setLastFertilizerTimestamp, 
+    t,
+    fertilizerSuggestions,
+    setFertilizerSuggestion
+  } = useAppContext();
   const { toast } = useToast();
   const [selectedFarmId, setSelectedFarmId] = useState<string | null>(null);
   const [isLoading, setIsLoading] = useState(false);
-  const [suggestion, setSuggestion] = useState<SuggestionResult | null>(null);
   
   const farm = farms.find(f => f.id === selectedFarmId);
+  const suggestion = selectedFarmId ? fertilizerSuggestions[selectedFarmId] : null;
   const canSuggest = farm && (!lastFertilizerTimestamp[farm.id] || (Date.now() - lastFertilizerTimestamp[farm.id]) > 24 * 60 * 60 * 1000);
 
   const handleSuggestion = async () => {
@@ -38,7 +40,7 @@ export function FertilizerSuggestor() {
     }
 
     setIsLoading(true);
-    setSuggestion(null);
+    setFertilizerSuggestion(farm.id, null);
 
     const input = {
       soilHealthStatus: `Overall health is moderate. Nitrogen: Low, Phosphorus: Optimal. Current Crop: ${farm.crop.name}.`,
@@ -48,7 +50,7 @@ export function FertilizerSuggestor() {
 
     try {
       const result = await getFertilizerSuggestion(input);
-      setSuggestion(result);
+      setFertilizerSuggestion(farm.id, result);
     } catch (error) {
       toast({ title: t('fertilizer.fail.title'), description: t('fertilizer.fail.description'), variant: 'destructive' });
     } finally {
@@ -77,7 +79,7 @@ export function FertilizerSuggestor() {
     updateFarm(updatedFarm);
 
     setLastFertilizerTimestamp(farm.id);
-    setSuggestion(null);
+    setFertilizerSuggestion(farm.id, null);
     toast({ title: t('fertilizer.success.title'), description: t('fertilizer.success.description', { fertilizer: suggestion.fertilizerSuggestion }) });
   };
 

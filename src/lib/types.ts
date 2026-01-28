@@ -39,3 +39,17 @@ export type Transaction = {
   fertilizer: string;
   date: string;
 };
+
+export type SoilAnalysisResult = {
+  overallHealth: number;
+  nitrogen: number;
+  phosphorus: number;
+  potassium: number;
+  recommendations: string;
+};
+
+export type FertilizerSuggestionResult = {
+  fertilizerSuggestion: string;
+  urgency: string;
+  reasoning: string;
+};

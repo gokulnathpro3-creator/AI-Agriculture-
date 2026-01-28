@@ -10,6 +10,7 @@ export const translations = {
     'language': 'Language',
     'english': 'English',
     'tamil': 'Tamil',
+    'logout': 'Logout',
 
     // User Profile Setup
     'setup.welcome': 'Welcome to AgriVision',
@@ -165,6 +166,7 @@ export const translations = {
     'language': 'மொழி',
     'english': 'ஆங்கிலம்',
     'tamil': 'தமிழ்',
+    'logout': 'வெளியேறு',
 
     // User Profile Setup
     'setup.welcome': 'அக்ரிவிஷனுக்கு வரவேற்கிறோம்',

@@ -1,7 +1,7 @@
 'use client';
 
 import { createContext, useContext, ReactNode } from 'react';
-import type { UserProfile, Farm, Transaction } from '@/lib/types';
+import type { UserProfile, Farm, Transaction, SoilAnalysisResult, FertilizerSuggestionResult } from '@/lib/types';
 import { useLocalStorage } from '@/hooks/use-local-storage';
 import { translations, Language } from '@/lib/i18n';
 
@@ -17,9 +17,14 @@ interface AppContextType {
   addTransaction: (transaction: Transaction) => void;
   lastFertilizerTimestamp: Record<string, number>;
   setLastFertilizerTimestamp: (farmId: string) => void;
+  soilAnalyses: Record<string, SoilAnalysisResult>;
+  setSoilAnalysis: (farmId: string, analysis: SoilAnalysisResult | null) => void;
+  fertilizerSuggestions: Record<string, FertilizerSuggestionResult>;
+  setFertilizerSuggestion: (farmId: string, suggestion: FertilizerSuggestionResult | null) => void;
   language: Language;
   setLanguage: (language: Language) => void;
   t: (key: keyof (typeof translations)['en'], replacements?: Record<string, string | number>) => string;
+  logout: () => void;
 }
 
 const AppContext = createContext<AppContextType | null>(null);
@@ -29,7 +34,33 @@ export function AppProvider({ children }: { children: ReactNode }) {
   const [farms, setFarms] = useLocalStorage<Farm[]>('farms', []);
   const [transactions, setTransactions] = useLocalStorage<Transaction[]>('transactions', []);
   const [lastFertilizerTimestamp, _setLastFertilizerTimestamp] = useLocalStorage<Record<string, number>>('last-fertilizer-timestamp', {});
+  const [soilAnalyses, setSoilAnalyses] = useLocalStorage<Record<string, SoilAnalysisResult>>('soil-analyses', {});
+  const [fertilizerSuggestions, setFertilizerSuggestions] = useLocalStorage<Record<string, FertilizerSuggestionResult>>('fertilizer-suggestions', {});
   const [language, setLanguage] = useLocalStorage<Language>('language', 'ta');
+
+  const setSoilAnalysis = (farmId: string, analysis: SoilAnalysisResult | null) => {
+    setSoilAnalyses(prev => {
+      const newAnalyses = { ...prev };
+      if (analysis) {
+        newAnalyses[farmId] = analysis;
+      } else {
+        delete newAnalyses[farmId];
+      }
+      return newAnalyses;
+    });
+  };
+
+  const setFertilizerSuggestion = (farmId: string, suggestion: FertilizerSuggestionResult | null) => {
+    setFertilizerSuggestions(prev => {
+      const newSuggestions = { ...prev };
+      if (suggestion) {
+        newSuggestions[farmId] = suggestion;
+      } else {
+        delete newSuggestions[farmId];
+      }
+      return newSuggestions;
+    });
+  };
 
   const addFarm = (farm: Farm) => {
     setFarms(prev => [...prev, farm]);
@@ -42,6 +73,8 @@ export function AppProvider({ children }: { children: ReactNode }) {
   const deleteFarm = (farmId: string) => {
     setFarms(farms.filter(farm => farm.id !== farmId));
     setTransactions(transactions.filter(tx => tx.farmId !== farmId));
+    setSoilAnalysis(farmId, null);
+    setFertilizerSuggestion(farmId, null);
   };
 
   const getFarmById = (id: string) => {
@@ -54,6 +87,15 @@ export function AppProvider({ children }: { children: ReactNode }) {
 
   const setLastFertilizerTimestamp = (farmId: string) => {
     _setLastFertilizerTimestamp(prev => ({ ...prev, [farmId]: Date.now() }));
+  };
+  
+  const logout = () => {
+    setUser(null);
+    setFarms([]);
+    setTransactions([]);
+    _setLastFertilizerTimestamp({});
+    setSoilAnalyses({});
+    setFertilizerSuggestions({});
   };
 
   const t = (key: keyof (typeof translations)['en'], replacements: Record<string, string | number> = {}) => {
@@ -78,9 +120,14 @@ export function AppProvider({ children }: { children: ReactNode }) {
         addTransaction,
         lastFertilizerTimestamp,
         setLastFertilizerTimestamp,
+        soilAnalyses,
+        setSoilAnalysis,
+        fertilizerSuggestions,
+        setFertilizerSuggestion,
         language,
         setLanguage,
         t,
+        logout,
       }}
     >
       {children}

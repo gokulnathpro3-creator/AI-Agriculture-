@@ -6,10 +6,10 @@ import { getGreeting } from '@/lib/utils';
 import { Avatar, AvatarFallback, AvatarImage } from '@/components/ui/avatar';
 import { Button } from '@/components/ui/button';
 import { DropdownMenu, DropdownMenuContent, DropdownMenuItem, DropdownMenuTrigger } from '@/components/ui/dropdown-menu';
-import { Languages } from 'lucide-react';
+import { Languages, LogOut } from 'lucide-react';
 
 export function AppHeader() {
-  const { user, t, setLanguage } = useAppContext();
+  const { user, t, setLanguage, logout } = useAppContext();
   const greetingKey = getGreeting();
   const greeting = t(greetingKey as 'greeting.morning' | 'greeting.afternoon' | 'greeting.evening');
 
@@ -45,10 +45,20 @@ export function AppHeader() {
                 <p className="text-sm font-medium leading-none">{greeting},</p>
                 <p className="text-sm text-muted-foreground">{user.name}</p>
               </div>
-              <Avatar>
-                <AvatarImage src={`https://api.dicebear.com/8.x/initials/svg?seed=${user.name}`} alt={user.name} />
-                <AvatarFallback>{userInitial}</AvatarFallback>
-              </Avatar>
+              <DropdownMenu>
+                <DropdownMenuTrigger asChild>
+                    <Avatar className="cursor-pointer">
+                        <AvatarImage src={`https://api.dicebear.com/8.x/initials/svg?seed=${user.name}`} alt={user.name} />
+                        <AvatarFallback>{userInitial}</AvatarFallback>
+                    </Avatar>
+                </DropdownMenuTrigger>
+                <DropdownMenuContent align="end">
+                    <DropdownMenuItem onClick={logout}>
+                        <LogOut className="mr-2 h-4 w-4" />
+                        <span>{t('logout')}</span>
+                    </DropdownMenuItem>
+                </DropdownMenuContent>
+              </DropdownMenu>
             </div>
           </div>
         </div>

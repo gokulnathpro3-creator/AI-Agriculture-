@@ -11,14 +11,6 @@ import { Loader2, TestTube2, Leaf, Flame, Nut } from 'lucide-react';
 import { MOCK_WEATHER_DATA } from '@/lib/constants';
 import { Progress } from '@/components/ui/progress';
 
-type AnalysisResult = {
-  overallHealth: number;
-  nitrogen: number;
-  phosphorus: number;
-  potassium: number;
-  recommendations: string;
-};
-
 const NutrientProgress = ({ name, value, icon, color }: { name: string, value: number, icon: React.ReactNode, color: string }) => {
     return (
         <div className="space-y-1">
@@ -35,11 +27,12 @@ const NutrientProgress = ({ name, value, icon, color }: { name: string, value: n
 }
 
 export function SoilHealthMonitor() {
-  const { farms, t, language } = useAppContext();
+  const { farms, t, language, soilAnalyses, setSoilAnalysis } = useAppContext();
   const { toast } = useToast();
   const [selectedFarmId, setSelectedFarmId] = useState<string | null>(null);
   const [isLoading, setIsLoading] = useState(false);
-  const [analysis, setAnalysis] = useState<AnalysisResult | null>(null);
+  
+  const analysis = selectedFarmId ? soilAnalyses[selectedFarmId] : null;
 
   const handleAnalysis = async () => {
     if (!selectedFarmId) {
@@ -53,7 +46,7 @@ export function SoilHealthMonitor() {
     }
 
     setIsLoading(true);
-    setAnalysis(null);
+    setSoilAnalysis(selectedFarmId, null);
 
     const input = {
       harvestHistory: farm.harvestHistory.map(h => `${h.crop}: ${h.yield}`).join(', ') || 'No past harvest data',
@@ -66,7 +59,7 @@ export function SoilHealthMonitor() {
 
     try {
       const result = await getSoilHealthAnalysis(input);
-      setAnalysis(result);
+      setSoilAnalysis(selectedFarmId, result);
     } catch (error) {
       toast({ title: t('soil.fail.title'), description: t('soil.fail.description'), variant: 'destructive' });
     } finally {
