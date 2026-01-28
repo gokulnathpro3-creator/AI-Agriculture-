@@ -11,12 +11,12 @@ import { AppLogo } from '@/components/app-logo';
 import { useAppContext } from '@/contexts/app-context';
 
 const profileSchema = z.object({
-  name: z.string().min(2, 'Name must be at least 2 characters.'),
-  phone: z.string().regex(/^\d{10}$/, 'Please enter a valid 10-digit phone number.'),
-  pincode: z.string().regex(/^\d{6}$/, 'Please enter a valid 6-digit pincode.'),
-  village: z.string().min(2, 'Village name is required.'),
-  district: z.string().min(2, 'District name is required.'),
-  state: z.string().min(2, 'State name is required.'),
+  name: z.string().min(2, 'பெயர் குறைந்தது 2 எழுத்தாவது இருக்க வேண்டும்.'),
+  phone: z.string().regex(/^\d{10}$/, 'சரியான 10 இலக்க தொலைபேசி எண்ணை உள்ளிடவும்.'),
+  pincode: z.string().regex(/^\d{6}$/, 'சரியான 6 இலக்க அஞ்சல் குறியீட்டை உள்ளிடவும்.'),
+  village: z.string().min(2, 'கிராமத்தின் பெயர் தேவை.'),
+  district: z.string().min(2, 'மாவட்டத்தின் பெயர் தேவை.'),
+  state: z.string().min(2, 'மாநிலத்தின் பெயர் தேவை.'),
 });
 
 export function UserProfileSetup() {
@@ -44,8 +44,8 @@ export function UserProfileSetup() {
           <div className="mx-auto mb-4">
             <AppLogo className="justify-center" />
           </div>
-          <CardTitle>Welcome to AgriVision</CardTitle>
-          <CardDescription>Create your account to get started.</CardDescription>
+          <CardTitle>அக்ரிவிஷனுக்கு வரவேற்கிறோம்</CardTitle>
+          <CardDescription>தொடங்குவதற்கு உங்கள் கணக்கை உருவாக்கவும்.</CardDescription>
         </CardHeader>
         <CardContent>
           <Form {...form}>
@@ -55,9 +55,9 @@ export function UserProfileSetup() {
                 name="name"
                 render={({ field }) => (
                   <FormItem>
-                    <FormLabel>Full Name</FormLabel>
+                    <FormLabel>முழு பெயர்</FormLabel>
                     <FormControl>
-                      <Input placeholder="e.g. Kumar Shan" {...field} />
+                      <Input placeholder="எ.கா. குமார் ஷான்" {...field} />
                     </FormControl>
                     <FormMessage />
                   </FormItem>
@@ -69,9 +69,9 @@ export function UserProfileSetup() {
                   name="phone"
                   render={({ field }) => (
                     <FormItem>
-                      <FormLabel>Phone Number</FormLabel>
+                      <FormLabel>தொலைபேசி எண்</FormLabel>
                       <FormControl>
-                        <Input placeholder="10-digit number" {...field} />
+                        <Input placeholder="10-இலக்க எண்" {...field} />
                       </FormControl>
                       <FormMessage />
                     </FormItem>
@@ -82,9 +82,9 @@ export function UserProfileSetup() {
                   name="pincode"
                   render={({ field }) => (
                     <FormItem>
-                      <FormLabel>Pincode</FormLabel>
+                      <FormLabel>அஞ்சல் குறியீடு</FormLabel>
                       <FormControl>
-                        <Input placeholder="6-digit pincode" {...field} />
+                        <Input placeholder="6-இலக்க அஞ்சல் குறியீடு" {...field} />
                       </FormControl>
                       <FormMessage />
                     </FormItem>
@@ -97,9 +97,9 @@ export function UserProfileSetup() {
                   name="village"
                   render={({ field }) => (
                     <FormItem>
-                      <FormLabel>Village</FormLabel>
+                      <FormLabel>கிராமம்</FormLabel>
                       <FormControl>
-                        <Input placeholder="Your village" {...field} />
+                        <Input placeholder="உங்கள் கிராமம்" {...field} />
                       </FormControl>
                       <FormMessage />
                     </FormItem>
@@ -110,9 +110,9 @@ export function UserProfileSetup() {
                   name="district"
                   render={({ field }) => (
                     <FormItem>
-                      <FormLabel>District</FormLabel>
+                      <FormLabel>மாவட்டம்</FormLabel>
                       <FormControl>
-                        <Input placeholder="Your district" {...field} />
+                        <Input placeholder="உங்கள் மாவட்டம்" {...field} />
                       </FormControl>
                       <FormMessage />
                     </FormItem>
@@ -124,16 +124,16 @@ export function UserProfileSetup() {
                 name="state"
                 render={({ field }) => (
                   <FormItem>
-                    <FormLabel>State</FormLabel>
+                    <FormLabel>மாநிலம்</FormLabel>
                     <FormControl>
-                      <Input placeholder="Your state" {...field} />
+                      <Input placeholder="உங்கள் மாநிலம்" {...field} />
                     </FormControl>
                     <FormMessage />
                   </FormItem>
                 )}
               />
               <Button type="submit" className="w-full bg-primary hover:bg-primary/90 text-primary-foreground">
-                Create Account
+                கணக்கை உருவாக்கு
               </Button>
             </form>
           </Form>

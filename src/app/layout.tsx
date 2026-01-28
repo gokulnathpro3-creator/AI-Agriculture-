@@ -4,8 +4,8 @@ import { Toaster } from '@/components/ui/toaster';
 import { AppProvider } from '@/contexts/app-context';
 
 export const metadata: Metadata = {
-  title: 'Naveena Vivasayi: AgriVision',
-  description: 'A modern farming assistant',
+  title: 'நவீன விவசாயி: அக்ரிவிஷன்',
+  description: 'ஒரு நவீன விவசாய உதவியாளர்',
 };
 
 export default function RootLayout({

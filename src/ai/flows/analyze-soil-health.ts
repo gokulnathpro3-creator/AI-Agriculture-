@@ -61,7 +61,7 @@ const analyzeSoilHealthPrompt = ai.definePrompt({
   name: 'analyzeSoilHealthPrompt',
   input: {schema: AnalyzeSoilHealthInputSchema},
   output: {schema: AnalyzeSoilHealthOutputSchema},
-  prompt: `You are an expert soil health analyst. Based on the following data, provide a clear analysis of the overall soil health and recommendations for improvement.
+  prompt: `You are an expert soil health analyst. Based on the following data, provide a clear analysis of the overall soil health and recommendations for improvement. ALL YOUR OUTPUT MUST BE IN TAMIL.
 
 Harvest History: {{{harvestHistory}}}
 Current Crop: {{{currentCrop}}}
@@ -71,9 +71,7 @@ Land Age: {{{landAge}}} years
 
 Analyze the data and provide the overall soil health status, including key components (Nitrogen, Phosphorus, Potassium, pH, etc.) and their status (Low, Optimal, High).  Then, provide actionable recommendations for improving soil health.
 
-Make sure your response follows this format:
-Overall Soil Health: <summary>
-Recommendations: <recommendations>`,
+The response MUST BE IN TAMIL.`,
 });
 
 const analyzeSoilHealthFlow = ai.defineFlow(

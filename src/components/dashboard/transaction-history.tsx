@@ -13,8 +13,8 @@ export function TransactionHistory() {
   return (
     <Card className="shadow-lg">
       <CardHeader>
-        <CardTitle>Fertilizer History</CardTitle>
-        <CardDescription>A log of all fertilizers you've applied.</CardDescription>
+        <CardTitle>உர வரலாறு</CardTitle>
+        <CardDescription>நீங்கள் பயன்படுத்திய அனைத்து உரங்களின் பதிவு.</CardDescription>
       </CardHeader>
       <CardContent>
         {transactions.length > 0 ? (
@@ -22,9 +22,9 @@ export function TransactionHistory() {
             <Table>
               <TableHeader>
                 <TableRow>
-                  <TableHead>Farm Name</TableHead>
-                  <TableHead>Fertilizer</TableHead>
-                  <TableHead className="text-right">Date Applied</TableHead>
+                  <TableHead>பண்ணையின் பெயர்</TableHead>
+                  <TableHead>உரம்</TableHead>
+                  <TableHead className="text-right">பயன்படுத்தப்பட்ட தேதி</TableHead>
                 </TableRow>
               </TableHeader>
               <TableBody>
@@ -45,8 +45,8 @@ export function TransactionHistory() {
         ) : (
           <div className="text-center py-10 border-2 border-dashed rounded-lg flex flex-col items-center justify-center">
             <History className="h-8 w-8 text-muted-foreground" />
-            <p className="text-muted-foreground mt-2">No transactions recorded yet.</p>
-            <p className="text-xs text-muted-foreground">Your fertilizer usage history will appear here.</p>
+            <p className="text-muted-foreground mt-2">இன்னும் பரிவர்த்தனைகள் எதுவும் பதிவு செய்யப்படவில்லை.</p>
+            <p className="text-xs text-muted-foreground">உங்கள் உர பயன்பாட்டு வரலாறு இங்கே தோன்றும்.</p>
           </div>
         )}
       </CardContent>

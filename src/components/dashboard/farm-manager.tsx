@@ -17,12 +17,12 @@ export function FarmManager() {
       <Card className="shadow-lg">
         <CardHeader className="flex flex-row items-center justify-between">
           <div>
-            <CardTitle>My Farms</CardTitle>
-            <CardDescription>Manage your farms and track their progress.</CardDescription>
+            <CardTitle>என் பண்ணைகள்</CardTitle>
+            <CardDescription>உங்கள் பண்ணைகளை நிர்வகித்து அவற்றின் முன்னேற்றத்தைக் கண்காணிக்கவும்.</CardDescription>
           </div>
           <Button size="sm" onClick={() => setIsDialogOpen(true)}>
             <PlusCircle className="mr-2 h-4 w-4" />
-            New Farm
+            புதிய பண்ணை
           </Button>
         </CardHeader>
         <CardContent>
@@ -34,9 +34,9 @@ export function FarmManager() {
             </div>
           ) : (
             <div className="text-center py-10 border-2 border-dashed rounded-lg">
-              <p className="text-muted-foreground">You haven't added any farms yet.</p>
+              <p className="text-muted-foreground">நீங்கள் இன்னும் எந்த பண்ணைகளையும் சேர்க்கவில்லை.</p>
               <Button variant="link" className="text-primary" onClick={() => setIsDialogOpen(true)}>
-                Create your first farm
+                உங்கள் முதல் பண்ணையை உருவாக்கவும்
               </Button>
             </div>
           )}

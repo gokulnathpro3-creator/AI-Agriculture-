@@ -6,10 +6,6 @@ export function cn(...inputs: ClassValue[]) {
   return twMerge(clsx(inputs))
 }
 
-export function generate13DigitCode(): string {
-  return Math.random().toString().slice(2, 15);
-}
-
 export function generateRandomSoilType(): 'Loamy' | 'Clay' | 'Sandy' | 'Silty' {
   return SOIL_TYPES[Math.floor(Math.random() * SOIL_TYPES.length)];
 }
@@ -20,7 +16,7 @@ export function generateRandomArea(): number {
 
 export function getGreeting(): string {
   const hour = new Date().getHours();
-  if (hour < 12) return "Good Morning";
-  if (hour < 18) return "Good Afternoon";
-  return "Good Evening";
+  if (hour < 12) return "காலை வணக்கம்";
+  if (hour < 18) return "மதிய வணக்கம்";
+  return "மாலை வணக்கம்";
 }

@@ -29,11 +29,11 @@ export function FertilizerSuggestor() {
 
   const handleSuggestion = async () => {
     if (!farm) {
-      toast({ title: 'Please select a farm first.', variant: 'destructive' });
+      toast({ title: 'முதலில் ஒரு பண்ணையைத் தேர்ந்தெடுக்கவும்.', variant: 'destructive' });
       return;
     }
     if (!canSuggest) {
-        toast({ title: 'Suggestion Limit Reached', description: 'You can get a new suggestion for this farm tomorrow.', variant: 'default' });
+        toast({ title: 'பரிந்துரை வரம்பை அடைந்துவிட்டது', description: 'இந்தப் பண்ணைக்கு நாளை புதிய பரிந்துரையைப் பெறலாம்.', variant: 'default' });
         return;
     }
 
@@ -41,7 +41,7 @@ export function FertilizerSuggestor() {
     setSuggestion(null);
 
     const input = {
-      soilHealthStatus: `Overall health is moderate. Nitrogen: Low, Phosphorus: Optimal. Based on current crop: ${farm.crop.name}.`,
+      soilHealthStatus: `ஒட்டுமொத்த ஆரோக்கியம் மிதமானது. நைட்ரஜன்: குறைவு, பாஸ்பரஸ்: உகந்தது. தற்போதைய பயிர்: ${farm.crop.name}.`,
       cropType: farm.crop.name,
       fertilizersUsed: farm.fertilizerHistory.map(f => f.fertilizer).join(', ') || 'None',
     };
@@ -50,7 +50,7 @@ export function FertilizerSuggestor() {
       const result = await getFertilizerSuggestion(input);
       setSuggestion(result);
     } catch (error) {
-      toast({ title: 'AI Suggestion Failed', description: 'Could not get fertilizer suggestion. Please try again.', variant: 'destructive' });
+      toast({ title: 'AI பரிந்துரை தோல்வியடைந்தது', description: 'உரப் பரிந்துரையைப் பெற முடியவில்லை. மீண்டும் முயற்சிக்கவும்.', variant: 'destructive' });
     } finally {
       setIsLoading(false);
     }
@@ -78,20 +78,20 @@ export function FertilizerSuggestor() {
 
     setLastFertilizerTimestamp(farm.id);
     setSuggestion(null);
-    toast({ title: 'Usage Logged', description: `${suggestion.fertilizerSuggestion} has been added to your farm's history.` });
+    toast({ title: 'பயன்பாடு பதிவு செய்யப்பட்டது', description: `${suggestion.fertilizerSuggestion} உங்கள் பண்ணையின் வரலாற்றில் சேர்க்கப்பட்டுள்ளது.` });
   };
 
   return (
     <Card className="shadow-lg h-full">
       <CardHeader>
-        <CardTitle>AI Fertilizer Suggestor</CardTitle>
-        <CardDescription>Get smart fertilizer recommendations.</CardDescription>
+        <CardTitle>AI உரப் பரிந்துரையாளர்</CardTitle>
+        <CardDescription>ஸ்மார்ட் உரப் பரிந்துரைகளைப் பெறுங்கள்.</CardDescription>
       </CardHeader>
       <CardContent className="space-y-4">
         <div className="flex gap-2">
           <Select onValueChange={setSelectedFarmId} disabled={isLoading}>
             <SelectTrigger className="flex-1">
-              <SelectValue placeholder="Select a farm..." />
+              <SelectValue placeholder="ஒரு பண்ணையைத் தேர்ந்தெடுக்கவும்..." />
             </SelectTrigger>
             <SelectContent>
               {farms.map(f => (
@@ -103,7 +103,7 @@ export function FertilizerSuggestor() {
           </Select>
           <Button onClick={handleSuggestion} disabled={isLoading || !farm || !canSuggest}>
             {isLoading ? <Loader2 className="h-4 w-4 animate-spin" /> : <Lightbulb className="h-4 w-4" />}
-             <span className="ml-2 hidden sm:inline">Suggest</span>
+             <span className="ml-2 hidden sm:inline">பரிந்துரை</span>
           </Button>
         </div>
 
@@ -112,13 +112,13 @@ export function FertilizerSuggestor() {
             <div>
                 <div className='flex justify-between items-center'>
                     <h4 className="font-semibold text-lg">{suggestion.fertilizerSuggestion}</h4>
-                    <Badge variant={suggestion.urgency.toLowerCase() === 'high' || suggestion.urgency.toLowerCase() === 'immediate' ? 'destructive' : 'secondary'}>{suggestion.urgency}</Badge>
+                    <Badge variant={suggestion.urgency.toLowerCase() === 'உடனடி' || suggestion.urgency.toLowerCase() === 'அதிகம்' ? 'destructive' : 'secondary'}>{suggestion.urgency}</Badge>
                 </div>
               <p className="text-sm text-muted-foreground mt-2">{suggestion.reasoning}</p>
             </div>
             <Button onClick={handleUsage} className="w-full">
                 <CheckCircle className="h-4 w-4 mr-2" />
-                I've Used This
+                இதை நான் பயன்படுத்தினேன்
             </Button>
           </div>
         ) : (
@@ -126,13 +126,13 @@ export function FertilizerSuggestor() {
                 {isLoading ? (
                      <>
                         <Loader2 className="h-8 w-8 animate-spin text-primary" />
-                        <p className="text-muted-foreground mt-2">AI is thinking...</p>
+                        <p className="text-muted-foreground mt-2">AI சிந்தித்துக்கொண்டிருக்கிறது...</p>
                     </>
                 ) : (
                     <>
                         <Lightbulb className="h-8 w-8 text-muted-foreground" />
-                        <p className="text-muted-foreground mt-2">Select a farm to get a suggestion.</p>
-                        {farm && !canSuggest && <p className="text-xs text-muted-foreground mt-1">New suggestion available tomorrow.</p>}
+                        <p className="text-muted-foreground mt-2">பரிந்துரை பெற ஒரு பண்ணையைத் தேர்ந்தெடுக்கவும்.</p>
+                        {farm && !canSuggest && <p className="text-xs text-muted-foreground mt-1">புதிய பரிந்துரை நாளை கிடைக்கும்.</p>}
                     </>
                 )}
           </div>

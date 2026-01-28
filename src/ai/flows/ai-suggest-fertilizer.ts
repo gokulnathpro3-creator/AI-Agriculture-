@@ -35,18 +35,15 @@ const prompt = ai.definePrompt({
   name: 'suggestFertilizerPrompt',
   input: {schema: SuggestFertilizerInputSchema},
   output: {schema: SuggestFertilizerOutputSchema},
-  prompt: `You are an expert agricultural advisor. Based on the soil health status, the type of crop planted, and fertilizers already used, suggest the most suitable fertilizer and its urgency.
+  prompt: `You are an expert agricultural advisor. Based on the soil health status, the type of crop planted, and fertilizers already used, suggest the most suitable fertilizer and its urgency. ALL YOUR OUTPUT MUST BE IN TAMIL.
 
 Soil Health Status: {{{soilHealthStatus}}}
 Crop Type: {{{cropType}}}
 Fertilizers Used: {{{fertilizersUsed}}}
 
-Provide the fertilizer suggestion, the urgency (e.g., immediate, high, medium, low), and a brief reasoning.
+Provide the fertilizer suggestion, the urgency (e.g., உடனடி, அதிகம், மிதமானது, குறைவு), and a brief reasoning.
 
-Follow this format:
-fertilizerSuggestion: <fertilizer_name>
-urgency: <urgency_level>
-reasoning: <reasoning_for_suggestion>`,
+The response MUST BE IN TAMIL.`,
 });
 
 const suggestFertilizerFlow = ai.defineFlow(

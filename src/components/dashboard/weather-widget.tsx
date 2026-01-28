@@ -1,7 +1,7 @@
 'use client';
 
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
-import { MOCK_WEATHER_DATA } from '@/lib/constants';
+import { MOCK_WEATHER_DATA, WEATHER_CONDITION_TRANSLATIONS } from '@/lib/constants';
 import { WeatherData } from '@/lib/types';
 import { Sun, Cloud, CloudRain, Zap, Thermometer, Droplets, Wind } from 'lucide-react';
 import { Alert, AlertDescription, AlertTitle } from '@/components/ui/alert';
@@ -17,13 +17,13 @@ const weatherIcons: Record<WeatherData['condition'], React.ReactNode> = {
 function getWeatherAlert(forecast: WeatherData[]): string {
     const rainyDays = forecast.slice(1, 4).filter(day => day.condition === 'Rainy' || day.condition === 'Stormy');
     if (rainyDays.length > 1) {
-        return `Heavy rain expected in the next few days. Consider pausing irrigation and preparing for potential waterlogging.`;
+        return `அடுத்த சில நாட்களில் கனமழை எதிர்பார்க்கப்படுகிறது. நீர்ப்பாசனத்தை நிறுத்தி, சாத்தியமான நீர் தேக்கத்திற்கு தயாராகுங்கள்.`;
     }
     const hotDays = forecast.slice(1, 4).filter(day => day.temp > 28);
     if(hotDays.length > 1) {
-        return `High temperatures are forecasted. Ensure crops are well-irrigated to prevent heat stress.`
+        return `அதிக வெப்பநிலை கணிக்கப்பட்டுள்ளது. வெப்ப அழுத்தத்தைத் தடுக்க பயிர்களுக்கு நன்கு நீர்ப்பாசனம் செய்வதை உறுதி செய்யவும்.`
     }
-    return "Weather conditions look stable. Continue with your scheduled activities.";
+    return "வானிலை சீராக உள்ளது. உங்கள் திட்டமிடப்பட்ட நடவடிக்கைகளைத் தொடரவும்.";
 }
 
 export function WeatherWidget() {
@@ -34,8 +34,8 @@ export function WeatherWidget() {
   return (
     <Card className="shadow-lg">
       <CardHeader>
-        <CardTitle>Weather Overview</CardTitle>
-        <CardDescription>Today's weather and 7-day forecast.</CardDescription>
+        <CardTitle>வானிலை கண்ணோட்டம்</CardTitle>
+        <CardDescription>இன்றைய வானிலை மற்றும் 7 நாள் முன்னறிவிப்பு.</CardDescription>
       </CardHeader>
       <CardContent className="space-y-6">
         <div className="flex flex-col sm:flex-row justify-between items-start sm:items-center p-4 bg-secondary/50 rounded-lg">
@@ -43,7 +43,7 @@ export function WeatherWidget() {
                 {weatherIcons[today.condition]}
                 <div>
                     <p className="text-4xl font-bold">{today.temp}°C</p>
-                    <p className="text-muted-foreground">{today.condition}</p>
+                    <p className="text-muted-foreground">{WEATHER_CONDITION_TRANSLATIONS[today.condition]}</p>
                 </div>
             </div>
             <div className="flex gap-4 mt-4 sm:mt-0 text-sm">
@@ -59,7 +59,7 @@ export function WeatherWidget() {
         </div>
 
         <div className="space-y-2">
-            <h4 className="font-semibold">Next 7 Days</h4>
+            <h4 className="font-semibold">அடுத்த 7 நாட்கள்</h4>
             <div className="grid grid-cols-3 md:grid-cols-6 gap-2 text-center">
             {forecast.map(day => (
                 <div key={day.day} className="p-2 border rounded-lg flex flex-col items-center">
@@ -73,7 +73,7 @@ export function WeatherWidget() {
 
         <Alert className="bg-primary/5 border-primary/20">
           <AlertCircle className="h-4 w-4 text-primary" />
-          <AlertTitle className="text-primary">Weather Alert & Suggestion</AlertTitle>
+          <AlertTitle className="text-primary">வானிலை எச்சரிக்கை & பரிந்துரை</AlertTitle>
           <AlertDescription>
             {alertMessage}
           </AlertDescription>
