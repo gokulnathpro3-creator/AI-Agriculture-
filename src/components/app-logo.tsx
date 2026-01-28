@@ -5,7 +5,7 @@ export function AppLogo({ className }: { className?: string }) {
   return (
     <div className={cn('flex items-center gap-2 text-primary', className)}>
       <Leaf className="h-6 w-6" />
-      <h1 className="text-xl font-bold tracking-tight">AgriVision</h1>
+      <h1 className="text-xl font-bold tracking-tight">Naveena Vivasayi</h1>
     </div>
   );
 }

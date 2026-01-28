@@ -5,7 +5,7 @@ import { AppProvider } from '@/contexts/app-context';
 import { ClientLayout } from './client-layout';
 
 export const metadata: Metadata = {
-  title: 'நவீன விவசாயி: அக்ரிவிஷன்',
+  title: 'Naveena Vivasayi',
   description: 'ஒரு நவீன விவசாய உதவியாளர்',
 };
 
@@ -20,7 +20,7 @@ export default function RootLayout({
         <link rel="preconnect" href="https://fonts.googleapis.com" />
         <link rel="preconnect" href="https://fonts.gstatic.com" crossOrigin="anonymous" />
         <link
-          href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap"
+          href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap"
           rel="stylesheet"
         />
       </head>

@@ -1,19 +1,19 @@
 export const translations = {
   en: {
     // General
-    'app.title': 'AgriVision',
+    'app.title': 'Naveena Vivasayi',
     'app.description': 'A modern farming assistant',
     'greeting.morning': 'Good Morning',
     'greeting.afternoon': 'Good Afternoon',
     'greeting.evening': 'Good Evening',
-    'loading': 'Loading AgriVision...',
+    'loading': 'Loading...',
     'language': 'Language',
     'english': 'English',
     'tamil': 'Tamil',
     'logout': 'Logout',
 
     // User Profile Setup
-    'setup.welcome': 'Welcome to AgriVision',
+    'setup.welcome': 'Welcome to Naveena Vivasayi',
     'setup.description': 'Create your account to get started.',
     'setup.fullName': 'Full Name',
     'setup.fullName.placeholder': 'e.g., Kumar Shan',
@@ -183,19 +183,19 @@ export const translations = {
   },
   ta: {
     // General
-    'app.title': 'நவீன விவசாயி: அக்ரிவிஷன்',
+    'app.title': 'நவீன விவசாயி',
     'app.description': 'ஒரு நவீன விவசாய உதவியாளர்',
     'greeting.morning': 'காலை வணக்கம்',
     'greeting.afternoon': 'மதிய வணக்கம்',
     'greeting.evening': 'மாலை வணக்கம்',
-    'loading': 'அக்ரிவிஷன் ஏற்றுகிறது...',
+    'loading': 'ஏற்றுகிறது...',
     'language': 'மொழி',
     'english': 'ஆங்கிலம்',
     'tamil': 'தமிழ்',
     'logout': 'வெளியேறு',
 
     // User Profile Setup
-    'setup.welcome': 'அக்ரிவிஷனுக்கு வரவேற்கிறோம்',
+    'setup.welcome': 'நவீன விவசாயிக்கு வரவேற்கிறோம்',
     'setup.description': 'தொடங்குவதற்கு உங்கள் கணக்கை உருவாக்கவும்.',
     'setup.fullName': 'முழு பெயர்',
     'setup.fullName.placeholder': 'எ.கா. குமார் ஷான்',
