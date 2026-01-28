@@ -75,12 +75,13 @@ export const translations = {
     'farm.form.save': 'Save Changes',
     'farm.form.saving': 'Saving...',
     'farm.form.startDate': 'Start Date',
-    'farm.form.startDate.placeholder': 'Pick a date',
+    'farm.form.startDate.placeholder': 'DD/MM/YYYY',
     'validation.farm.name.min': 'Farm name must be at least 3 characters.',
     'validation.farm.code.length': 'Farm code must be 13 digits.',
     'validation.farm.cropType.required': 'Please select a crop type.',
     'validation.farm.cropName.required': 'Please select a crop.',
     'validation.farm.startDate.required': 'Please select a start date.',
+    'validation.farm.startDate.invalid_format': 'Please use DD/MM/YYYY format.',
 
     // Start Farming Dialog
     'startFarming.title': 'Start a New Farming Cycle',
@@ -234,12 +235,13 @@ export const translations = {
     'farm.form.save': 'சேமி',
     'farm.form.saving': 'சேமிக்கிறது...',
     'farm.form.startDate': 'தொடக்க தேதி',
-    'farm.form.startDate.placeholder': 'ஒரு தேதியைத் தேர்ந்தெடுக்கவும்',
+    'farm.form.startDate.placeholder': 'DD/MM/YYYY',
     'validation.farm.name.min': 'பண்ணையின் பெயர் குறைந்தது 3 எழுத்தாவது இருக்க வேண்டும்.',
     'validation.farm.code.length': 'பண்ணை குறியீடு 13 இலக்க எண்ணாக இருக்க வேண்டும்.',
     'validation.farm.cropType.required': 'பயிர் வகையைத் தேர்ந்தெடுக்கவும்.',
     'validation.farm.cropName.required': 'பயிரைத் தேர்ந்தெடுக்கவும்.',
     'validation.farm.startDate.required': 'தொடக்கத் தேதியைத் தேர்ந்தெடுக்கவும்.',
+    'validation.farm.startDate.invalid_format': 'தயவுசெய்து DD/MM/YYYY வடிவமைப்பைப் பயன்படுத்தவும்.',
 
     // Start Farming Dialog
     'startFarming.title': 'புதிய விவசாய சுழற்சியைத் தொடங்கு',

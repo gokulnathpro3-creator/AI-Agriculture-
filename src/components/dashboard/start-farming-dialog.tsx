@@ -4,6 +4,7 @@ import { useForm } from 'react-hook-form';
 import { zodResolver } from '@hookform/resolvers/zod';
 import * as z from 'zod';
 import { Button } from '@/components/ui/button';
+import { Input } from '@/components/ui/input';
 import { Dialog, DialogContent, DialogDescription, DialogHeader, DialogTitle, DialogFooter } from '@/components/ui/dialog';
 import { Form, FormControl, FormField, FormItem, FormLabel, FormMessage } from '@/components/ui/form';
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/components/ui/select';
@@ -11,11 +12,6 @@ import { useAppContext } from '@/contexts/app-context';
 import { CROP_DATA } from '@/lib/constants';
 import { Farm } from '@/lib/types';
 import { useState, useEffect } from 'react';
-import { Popover, PopoverContent, PopoverTrigger } from '@/components/ui/popover';
-import { CalendarIcon } from 'lucide-react';
-import { Calendar } from '@/components/ui/calendar';
-import { format } from 'date-fns';
-import { cn } from '@/lib/utils';
 
 interface StartFarmingDialogProps {
   farm: Farm;
@@ -30,7 +26,8 @@ export function StartFarmingDialog({ farm, open, onOpenChange }: StartFarmingDia
   const farmingSchema = z.object({
     cropType: z.string({ required_error: t('validation.farm.cropType.required') }),
     cropName: z.string({ required_error: t('validation.farm.cropName.required') }),
-    startDate: z.date({ required_error: t('validation.farm.startDate.required') as string }),
+    startDate: z.string({ required_error: t('validation.farm.startDate.required') as string })
+      .regex(/^(0[1-9]|[12][0-9]|3[01])\/(0[1-9]|1[0-2])\/\d{4}$/, t('validation.farm.startDate.invalid_format') as string),
   });
 
   const form = useForm<z.infer<typeof farmingSchema>>({
@@ -47,6 +44,9 @@ export function StartFarmingDialog({ farm, open, onOpenChange }: StartFarmingDia
   }, [cropType, selectedCropType, form]);
 
   function onSubmit(values: z.infer<typeof farmingSchema>) {
+    const [day, month, year] = values.startDate.split('/');
+    const dateObject = new Date(`${year}-${month}-${day}`);
+    
     updateFarm({
       ...farm,
       crop: {
@@ -54,7 +54,7 @@ export function StartFarmingDialog({ farm, open, onOpenChange }: StartFarmingDia
         name: values.cropName,
       },
       stage: 'Ploughing', // Start new cycle
-      startDate: values.startDate.toISOString(),
+      startDate: dateObject.toISOString(),
     });
     form.reset();
     onOpenChange(false);
@@ -123,39 +123,11 @@ export function StartFarmingDialog({ farm, open, onOpenChange }: StartFarmingDia
               control={form.control}
               name="startDate"
               render={({ field }) => (
-                <FormItem className="flex flex-col">
+                <FormItem>
                   <FormLabel>{t('farm.form.startDate')}</FormLabel>
-                  <Popover>
-                    <PopoverTrigger asChild>
-                      <FormControl>
-                        <Button
-                          variant={"outline"}
-                          className={cn(
-                            "w-full pl-3 text-left font-normal",
-                            !field.value && "text-muted-foreground"
-                          )}
-                        >
-                          {field.value ? (
-                            format(field.value, "dd/MM/yyyy")
-                          ) : (
-                            <span>{t('farm.form.startDate.placeholder')}</span>
-                          )}
-                          <CalendarIcon className="ml-auto h-4 w-4 opacity-50" />
-                        </Button>
-                      </FormControl>
-                    </PopoverTrigger>
-                    <PopoverContent className="w-auto p-0" align="start">
-                      <Calendar
-                        mode="single"
-                        selected={field.value}
-                        onSelect={field.onChange}
-                        disabled={(date) =>
-                          date > new Date() || date < new Date("1900-01-01")
-                        }
-                        initialFocus
-                      />
-                    </PopoverContent>
-                  </Popover>
+                  <FormControl>
+                    <Input placeholder={t('farm.form.startDate.placeholder')} {...field} />
+                  </FormControl>
                   <FormMessage />
                 </FormItem>
               )}
