@@ -3,7 +3,8 @@
 import { AppHeader } from '@/components/header';
 import { FarmManager } from './farm-manager';
 import { WidgetsPanel } from './widgets-panel';
-import { TransactionHistory } from './transaction-history';
+import { FertilizerHistory } from './transaction-history';
+import { HarvestHistory } from './harvest-history';
 
 export function MainDashboard() {
   return (
@@ -13,7 +14,8 @@ export function MainDashboard() {
         <div className="grid gap-4 md:gap-8 lg:grid-cols-2">
           <div className="flex flex-col gap-4 md:gap-8">
             <FarmManager />
-            <TransactionHistory />
+            <HarvestHistory />
+            <FertilizerHistory />
           </div>
           <div className="flex flex-col gap-4 md:gap-8">
             <WidgetsPanel />

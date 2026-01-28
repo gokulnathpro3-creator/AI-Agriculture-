@@ -7,7 +7,7 @@ import { ScrollArea } from '@/components/ui/scroll-area';
 import { History } from 'lucide-react';
 import { Badge } from '../ui/badge';
 
-export function TransactionHistory() {
+export function FertilizerHistory() {
   const { transactions, t } = useAppContext();
 
   return (

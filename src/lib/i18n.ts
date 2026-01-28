@@ -134,7 +134,7 @@ export const translations = {
     'toast.selectFarmFirst': 'Please select a farm first.',
     'toast.farmNotFound': 'Farm not found.',
 
-    // Transaction History
+    // Fertilizer History
     'history.title': 'Fertilizer History',
     'history.description': 'A log of all fertilizers you have used.',
     'history.farmName': 'Farm Name',
@@ -142,6 +142,17 @@ export const translations = {
     'history.date': 'Date Used',
     'history.noTransactions': 'No transactions have been logged yet.',
     'history.subtext': 'Your fertilizer usage history will appear here.',
+
+    // Harvest History
+    'harvestHistory.title': 'Harvest History',
+    'harvestHistory.description': 'A log of all your past harvests.',
+    'harvestHistory.farmName': 'Farm Name',
+    'harvestHistory.crop': 'Crop',
+    'harvestHistory.yield': 'Yield',
+    'harvestHistory.startDate': 'Started On',
+    'harvestHistory.harvestDate': 'Harvested On',
+    'harvestHistory.noHistory': 'No harvests have been recorded yet.',
+    'harvestHistory.subtext': 'Completed harvests will appear here.',
 
     // Constants
     'stage.Fallow': 'Fallow',
@@ -294,7 +305,7 @@ export const translations = {
     'toast.selectFarmFirst': 'முதலில் ஒரு பண்ணையைத் தேர்ந்தெடுக்கவும்.',
     'toast.farmNotFound': 'பண்ணை கண்டுபிடிக்கப்படவில்லை.',
 
-    // Transaction History
+    // Fertilizer History
     'history.title': 'உர வரலாறு',
     'history.description': 'நீங்கள் பயன்படுத்திய அனைத்து உரங்களின் பதிவு.',
     'history.farmName': 'பண்ணையின் பெயர்',
@@ -302,6 +313,17 @@ export const translations = {
     'history.date': 'பயன்படுத்தப்பட்ட தேதி',
     'history.noTransactions': 'இன்னும் பரிவர்த்தனைகள் எதுவும் பதிவு செய்யப்படவில்லை.',
     'history.subtext': 'உங்கள் உர பயன்பாட்டு வரலாறு இங்கே தோன்றும்.',
+
+    // Harvest History
+    'harvestHistory.title': 'அறுவடை வரலாறு',
+    'harvestHistory.description': 'உங்கள் கடந்தகால அறுவடைகளின் பதிவு.',
+    'harvestHistory.farmName': 'பண்ணையின் பெயர்',
+    'harvestHistory.crop': 'பயிர்',
+    'harvestHistory.yield': 'விளைச்சல்',
+    'harvestHistory.startDate': 'தொடங்கியது',
+    'harvestHistory.harvestDate': 'அறுவடை செய்யப்பட்டது',
+    'harvestHistory.noHistory': 'இன்னும் அறுவடைகள் எதுவும் பதிவு செய்யப்படவில்லை.',
+    'harvestHistory.subtext': 'முடிந்த அறுவடைகள் இங்கே தோன்றும்.',
 
     // Constants
     'stage.Fallow': 'தரிசு',
