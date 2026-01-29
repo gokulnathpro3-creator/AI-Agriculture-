@@ -16,6 +16,7 @@ export function FertilizerSuggestor() {
     addTransaction, 
     updateFarm, 
     t,
+    language,
     fertilizerSuggestions,
     setFertilizerSuggestion
   } = useAppContext();
@@ -39,6 +40,7 @@ export function FertilizerSuggestor() {
       soilHealthStatus: `Overall health is moderate. Nitrogen: Low, Phosphorus: Optimal. Current Crop: ${farm.crop.name}.`,
       cropType: farm.crop.name,
       fertilizersUsed: farm.fertilizerHistory.map(f => f.fertilizer).join(', ') || 'None',
+      language: language,
     };
 
     try {
@@ -93,7 +95,7 @@ export function FertilizerSuggestor() {
           </SelectTrigger>
           <SelectContent>
             {farms.map(f => (
-              <SelectItem key={f.id} value={f.id}>
+              <SelectItem key={f.id} value={f.id} disabled={f.stage === 'Fallow'}>
                 {f.name}
               </SelectItem>
             ))}
@@ -105,7 +107,7 @@ export function FertilizerSuggestor() {
             <div>
                 <div className='flex justify-between items-center'>
                     <h4 className="font-semibold text-lg">{suggestion.fertilizerSuggestion}</h4>
-                    <Badge variant={suggestion.urgency.toLowerCase() === 'உடனடி' || suggestion.urgency.toLowerCase() === 'அதிகம்' ? 'destructive' : 'secondary'}>{suggestion.urgency}</Badge>
+                    <Badge variant={suggestion.urgency.toLowerCase() === 'உடனடி' || suggestion.urgency.toLowerCase() === 'அதிகம்' || suggestion.urgency.toLowerCase() === 'high' || suggestion.urgency.toLowerCase() === 'immediate' ? 'destructive' : 'secondary'}>{suggestion.urgency}</Badge>
                 </div>
               <p className="text-sm text-muted-foreground mt-2">{suggestion.reasoning}</p>
             </div>
@@ -131,7 +133,7 @@ export function FertilizerSuggestor() {
                     <>
                       {farm ? (
                         <>
-                          <Button onClick={handleSuggestion} disabled={isLoading}>
+                          <Button onClick={handleSuggestion} disabled={isLoading || farm.stage === 'Fallow'}>
                             <Lightbulb className="mr-2 h-4 w-4" />
                             {t('fertilizer.getSuggestion')}
                           </Button>
