@@ -2,6 +2,7 @@
 
 import type { SuggestFertilizerInput, SuggestFertilizerOutput } from '@/ai/flows/ai-suggest-fertilizer';
 import type { AnalyzeSoilHealthInput, AnalyzeSoilHealthOutput } from '@/ai/flows/analyze-soil-health';
+import type { GetLocationFromPincodeInput, GetLocationFromPincodeOutput } from '@/ai/flows/getLocationFromPincode';
 
 export async function generateFallbackFertilizerSuggestion(input: SuggestFertilizerInput): Promise<SuggestFertilizerOutput> {
   const { soilHealthStatus, cropType } = input;
@@ -93,5 +94,15 @@ export async function generateFallbackSoilAnalysis(input: AnalyzeSoilHealthInput
         phosphorus,
         potassium,
         recommendations,
+    };
+}
+
+export async function generateFallbackLocation(input: GetLocationFromPincodeInput): Promise<GetLocationFromPincodeOutput> {
+    console.log(`Generating fallback for pincode: ${input.pincode}`);
+    // This is a very basic fallback. A real app might have a local JSON file for major pincodes.
+    return {
+        village: "Gandhipuram",
+        district: "Coimbatore",
+        state: "Tamil Nadu"
     };
 }
