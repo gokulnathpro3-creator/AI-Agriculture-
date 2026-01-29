@@ -38,16 +38,16 @@ const prompt = ai.definePrompt({
   name: 'getWeatherForecastPrompt',
   input: {schema: GetWeatherForecastInputSchema},
   output: {schema: GetWeatherForecastOutputSchema},
-  prompt: `You are a weather forecasting service. Provide a realistic 7-day weather forecast for the given location: {{{location}}}.
+  prompt: `You are a highly accurate weather forecasting service with access to up-to-the-minute global weather data. Provide the current and a 7-day weather forecast for the given location: {{{location}}}. Your data must be as accurate as possible for the current date.
 
-The first day in the forecast should be today. The day names must be in the requested language: {{{language}}}.
+The first day in the forecast must be today. The day names must be in the requested language: {{{language}}}.
 For Tamil, use: 'இன்று', 'நாளை', 'நாள் 3', 'நாள் 4', 'நாள் 5', 'நாள் 6', 'நாள் 7'.
 For English, use: 'Today', 'Tomorrow', 'Day 3', 'Day 4', 'Day 5', 'Day 6', 'Day 7'.
 
-For the first day (today), you must provide values for temp, condition, humidity, and windSpeed.
-For the other 6 days in the forecast, you only need to provide temp and condition. You can set humidity and windSpeed to 0 for the future days.
+For the first day (today), you must provide accurate current values for temp, condition, humidity, and windSpeed.
+For the other 6 days in the forecast, you only need to provide temp and condition. You can set humidity and windSpeed to 0 for these future days.
 
-Provide a realistic weather forecast based on the general climate of the location. The output must be a JSON object matching the provided schema.
+The output must be a JSON object matching the provided schema, with no additional text or explanation.
 `,
 });
 

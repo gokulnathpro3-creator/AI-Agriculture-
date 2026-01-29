@@ -32,11 +32,11 @@ const prompt = ai.definePrompt({
   name: 'getLocationFromPincodePrompt',
   input: {schema: GetLocationFromPincodeInputSchema},
   output: {schema: GetLocationFromPincodeOutputSchema},
-  prompt: `You are an Indian postal code (pincode) lookup service. For the given 6-digit pincode, provide the main post office's village/locality, district, and state. Be concise and accurate.
+  prompt: `You are an expert Indian postal code (pincode) lookup service with access to the most recent official postal data. For the given 6-digit pincode, provide the primary locality or village, the district, and the state. Your response must be highly accurate and reflect the correct location details.
 
 Pincode: {{{pincode}}}
 
-Provide only the location data in the specified JSON format.`,
+Provide only the location data in the specified JSON format, with no extra text.`,
 });
 
 const getLocationFromPincodeFlow = ai.defineFlow(
