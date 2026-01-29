@@ -28,6 +28,7 @@ export const translations = {
     'setup.state': 'State',
     'setup.state.placeholder': 'Your state',
     'setup.createAccount': 'Create Account',
+    'setup.creating': 'Creating Account...',
     'validation.name.min': 'Name must be at least 2 characters.',
     'validation.phone.regex': 'Please enter a valid 10-digit phone number.',
     'validation.pincode.regex': 'Please enter a valid 6-digit pincode.',
@@ -113,6 +114,7 @@ export const translations = {
     'weather.day5': 'Day 5',
     'weather.day6': 'Day 6',
     'weather.day7': 'Day 7',
+    'weather.noData': 'Weather data not available.',
 
     // Soil Health
     'soil.title': 'Soil Health Monitor',
@@ -210,6 +212,7 @@ export const translations = {
     'setup.state': 'மாநிலம்',
     'setup.state.placeholder': 'உங்கள் மாநிலம்',
     'setup.createAccount': 'கணக்கை உருவாக்கு',
+    'setup.creating': 'கணக்கு உருவாக்கப்படுகிறது...',
     'validation.name.min': 'பெயர் குறைந்தது 2 எழுத்தாவது இருக்க வேண்டும்.',
     'validation.phone.regex': 'சரியான 10 இலக்க தொலைபேசி எண்ணை உள்ளிடவும்.',
     'validation.pincode.regex': 'சரியான 6 இலக்க அஞ்சல் குறியீட்டை உள்ளிடவும்.',
@@ -295,6 +298,7 @@ export const translations = {
     'weather.day5': 'நாள் 5',
     'weather.day6': 'நாள் 6',
     'weather.day7': 'நாள் 7',
+    'weather.noData': 'வானிலை தரவு இல்லை.',
 
     // Soil Health
     'soil.title': 'மண் சுகாதார கண்காணிப்பு',

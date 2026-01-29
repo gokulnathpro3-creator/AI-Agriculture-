@@ -1,7 +1,7 @@
 'use client';
 
 import { createContext, useContext, ReactNode } from 'react';
-import type { UserProfile, Farm, Transaction, SoilAnalysisResult, FertilizerSuggestionResult } from '@/lib/types';
+import type { UserProfile, Farm, Transaction, SoilAnalysisResult, FertilizerSuggestionResult, WeatherData } from '@/lib/types';
 import { useLocalStorage } from '@/hooks/use-local-storage';
 import { translations, Language } from '@/lib/i18n';
 
@@ -19,6 +19,8 @@ interface AppContextType {
   setSoilAnalysis: (farmId: string, analysis: SoilAnalysisResult | null) => void;
   fertilizerSuggestions: Record<string, FertilizerSuggestionResult>;
   setFertilizerSuggestion: (farmId: string, suggestion: FertilizerSuggestionResult | null) => void;
+  weatherData: WeatherData[] | null;
+  setWeatherData: (data: WeatherData[] | null) => void;
   language: Language;
   setLanguage: (language: Language) => void;
   t: (key: keyof (typeof translations)['en'], replacements?: Record<string, string | number>) => string;
@@ -33,6 +35,7 @@ export function AppProvider({ children }: { children: ReactNode }) {
   const [transactions, setTransactions] = useLocalStorage<Transaction[]>('transactions', []);
   const [soilAnalyses, setSoilAnalyses] = useLocalStorage<Record<string, SoilAnalysisResult>>('soil-analyses', {});
   const [fertilizerSuggestions, setFertilizerSuggestions] = useLocalStorage<Record<string, FertilizerSuggestionResult>>('fertilizer-suggestions', {});
+  const [weatherData, setWeatherData] = useLocalStorage<WeatherData[] | null>('weather-data', null);
   const [language, setLanguage] = useLocalStorage<Language>('language', 'ta');
 
   const setSoilAnalysis = (farmId: string, analysis: SoilAnalysisResult | null) => {
@@ -88,6 +91,7 @@ export function AppProvider({ children }: { children: ReactNode }) {
     setTransactions([]);
     setSoilAnalyses({});
     setFertilizerSuggestions({});
+    setWeatherData(null);
   };
 
   const t = (key: keyof (typeof translations)['en'], replacements: Record<string, string | number> = {}) => {
@@ -114,6 +118,8 @@ export function AppProvider({ children }: { children: ReactNode }) {
         setSoilAnalysis,
         fertilizerSuggestions,
         setFertilizerSuggestion,
+        weatherData,
+        setWeatherData,
         language,
         setLanguage,
         t,

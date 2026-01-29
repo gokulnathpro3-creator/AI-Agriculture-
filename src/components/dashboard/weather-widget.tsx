@@ -1,7 +1,6 @@
 'use client';
 
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
-import { MOCK_WEATHER_DATA } from '@/lib/constants';
 import { WeatherData } from '@/lib/types';
 import { Sun, Cloud, CloudRain, Zap, Droplets, Wind } from 'lucide-react';
 import { Alert, AlertDescription, AlertTitle } from '@/components/ui/alert';
@@ -16,6 +15,7 @@ const weatherIcons: Record<WeatherData['condition'], React.ReactNode> = {
 };
 
 function getWeatherAlert(forecast: WeatherData[], t: Function): string {
+    if (!forecast || forecast.length === 0) return t('weather.alert.stable');
     const rainyDays = forecast.slice(1, 4).filter(day => day.condition === 'Rainy' || day.condition === 'Stormy');
     if (rainyDays.length > 1) {
         return t('weather.alert.rain');
@@ -28,19 +28,25 @@ function getWeatherAlert(forecast: WeatherData[], t: Function): string {
 }
 
 export function WeatherWidget() {
-  const { t } = useAppContext();
-  const today = MOCK_WEATHER_DATA[0];
-  const forecast = MOCK_WEATHER_DATA.slice(1);
-  const alertMessage = getWeatherAlert(MOCK_WEATHER_DATA, t);
-  const dayTranslations: Record<string, string> = {
-    'இன்று': t('weather.today'),
-    'நாளை': t('weather.tomorrow'),
-    'நாள் 3': t('weather.day3'),
-    'நாள் 4': t('weather.day4'),
-    'நாள் 5': t('weather.day5'),
-    'நாள் 6': t('weather.day6'),
-    'நாள் 7': t('weather.day7'),
+  const { t, weatherData } = useAppContext();
+  
+  if (!weatherData || weatherData.length === 0) {
+    return (
+        <Card className="shadow-lg">
+            <CardHeader>
+                <CardTitle>{t('weather.title')}</CardTitle>
+                <CardDescription>{t('weather.description')}</CardDescription>
+            </CardHeader>
+            <CardContent className="flex items-center justify-center h-64">
+                <p className="text-muted-foreground">{t('weather.noData')}</p>
+            </CardContent>
+        </Card>
+    )
   }
+
+  const today = weatherData[0];
+  const forecast = weatherData.slice(1);
+  const alertMessage = getWeatherAlert(weatherData, t);
 
   return (
     <Card className="shadow-lg">
@@ -74,7 +80,7 @@ export function WeatherWidget() {
             <div className="grid grid-cols-3 md:grid-cols-4 lg:grid-cols-7 gap-2 text-center">
             {forecast.map(day => (
                 <div key={day.day} className="p-2 border rounded-lg flex flex-col items-center">
-                    <p className="text-xs font-medium">{dayTranslations[day.day] || day.day}</p>
+                    <p className="text-xs font-medium">{day.day}</p>
                     <div className="my-1">{weatherIcons[day.condition]}</div>
                     <p className="text-sm">{day.temp}°C</p>
                 </div>

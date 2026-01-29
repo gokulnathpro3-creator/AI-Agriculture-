@@ -9,9 +9,13 @@ import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/com
 import { Form, FormControl, FormField, FormItem, FormLabel, FormMessage } from '@/components/ui/form';
 import { AppLogo } from '@/components/app-logo';
 import { useAppContext } from '@/contexts/app-context';
+import { getWeatherForecast } from '@/lib/actions';
+import { useState } from 'react';
+import { Loader2 } from 'lucide-react';
 
 export function UserProfileSetup() {
-  const { setUser, t } = useAppContext();
+  const { setUser, setWeatherData, language, t } = useAppContext();
+  const [isCreating, setIsCreating] = useState(false);
 
   const profileSchema = z.object({
     name: z.string().min(2, t('validation.name.min')),
@@ -34,8 +38,20 @@ export function UserProfileSetup() {
     },
   });
 
-  function onSubmit(values: z.infer<typeof profileSchema>) {
-    setUser(values);
+  async function onSubmit(values: z.infer<typeof profileSchema>) {
+    setIsCreating(true);
+    try {
+      const location = `${values.village}, ${values.district}, ${values.state}, ${values.pincode}`;
+      const forecast = await getWeatherForecast({ location, language });
+      setWeatherData(forecast);
+    } catch (error) {
+      console.error("Failed to fetch weather data on profile setup", error);
+      // Even if weather fails, we should still create the user profile.
+      // The weather widget will show a fallback.
+    } finally {
+      setUser(values);
+      // No need to set isCreating to false as the component will unmount.
+    }
   }
 
   return (
@@ -133,8 +149,15 @@ export function UserProfileSetup() {
                   </FormItem>
                 )}
               />
-              <Button type="submit" className="w-full bg-primary hover:bg-primary/90 text-primary-foreground">
-                {t('setup.createAccount')}
+              <Button type="submit" className="w-full bg-primary hover:bg-primary/90 text-primary-foreground" disabled={isCreating}>
+                {isCreating ? (
+                  <>
+                    <Loader2 className="mr-2 h-4 w-4 animate-spin" />
+                    {t('setup.creating')}
+                  </>
+                ) : (
+                  t('setup.createAccount')
+                )}
               </Button>
             </form>
           </Form>
